@@ -4,6 +4,7 @@
 
 ### КОНТРОЛЛЕРЫ И URL
 Части семантического URL и query string, доступны в SKY приложениях сплошным потоком из $sky->_0, $sky->_1 и т.д., смотрите рисунок:
+
 ![URI parts](/energy-coresky/air/blob/master/etc/img/uri.png?raw=true)
 
 Часть URL | Описание
