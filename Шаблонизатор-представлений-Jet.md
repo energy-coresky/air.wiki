@@ -130,7 +130,7 @@ class common_c extends Controller
     @empty
         No rows
     @else
-        Total items: {{ $_ }} ~{- This will printed when rows exists -}
+        Total items: {{ $_ }} # This will printed when rows exists only
 ~loop
 ...
 ```
