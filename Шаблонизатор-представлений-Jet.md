@@ -127,6 +127,10 @@ class common_c extends Controller
 <h1>{{$e_tbl->title}}</h1>
 @loop($e_tbl)
     {{$row->column}} # $row is default variable name here
+    @empty
+        No rows
+    @else
+        Total items: {{ $_ }} ~{- This will printed when rows exists -}
 ~loop
 ...
 ```
