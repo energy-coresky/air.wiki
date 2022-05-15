@@ -30,7 +30,7 @@ SKY::$databases = [
 Для обеспечения защиты от SQL инъекций, а так-же решения других задач, используются парсеры SQL. В коде _coresky_, для составления SQL запросов, это решение считается наиболее приоритетным:
 
 ```php
-$array = sqlf('@select id, title from $_ where id>%d and title>%s', 500, 'sky');
+$array = sqlf('@select id, title from $_ where id>%d and title>%s', 500, 'sky'); # @ - return result as array
 $array = sql('@select id, title from $_ where id>$. and title>$+', 500, 'sky'); # $_ is onduty table name
 ```
 
