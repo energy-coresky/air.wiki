@@ -42,11 +42,30 @@ $array = sql('@select id, title from $_ where id>$. and title>$+', 500, 'sky'); 
 
 ### Функции для работы с SQL
 
+**sqlf(..)** - Выполняет парсинг SQL шаблона и запрос к БД. Используется парсер `SQL::parseF()`.
+
 **qp(..)** - (query part, query parse). Выполняет парсинг, но не выполняет запрос. Используется для получения пропарсенных SQL или получения частей запроса для алгоритмического составления полного запроса, путем соединения частей. В том числе с помощью методов `SQL::append(..)` и `SQL::prepend(..)`. При отсутствии ошибок, всегда возвращает объект типа SQL. Используется парсер `SQL::parseT()`.
 
 ```
 SQL qp (string $sql_template [, mixed $arg [, mixed $...  ]] );
 ```
+
+**$sql->append(..)** и **$sql->prepend(..)** - дополняет (в конец или начало) частично собранный SQL запрос новой частью запроса с возможностью парсинга `SQL::parseT()`.
+```php
+$sql = qp('select * from $_ where rubr=1');
+if ($txt = $_POST['filter_text'])
+    $sql->append(' and txt like $+', "%$txt%");
+$query = sql('$$ limit 200', $sql); # exec runs here
+```
+
+Пример выше, можно написать и следующим образом:
+```php
+$where = ['rubr=' => 1];
+if ($txt = $_POST['filter_text'])
+    $where += ['txt like' => "%$txt%"];
+$query = sql('select * from $_ where @@ limit 200', $where);
+```
+
 
 **sql(..)** - создает запрос и возможно возвращает ответ из БД. Используется парсер `SQL::parseT()`.
 ```
