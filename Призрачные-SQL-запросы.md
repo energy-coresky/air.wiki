@@ -23,3 +23,4 @@ varN valueN
 string array_join(array $array, $via1 = ' ', $via2 = "\n")
 ```
 
+Весь функционал Ghost SQL также находится в этом файле, смотрите: `SKY::sql(..)`, `SKY::ghost(..)`, `SKY::__callStatic(..)`
