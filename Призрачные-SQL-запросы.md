@@ -33,7 +33,7 @@ string array_join(array $array, $via1 = ' ', $via2 = "\n")
 
 **a** - конфигурация [админ раздела](https://github.com/energy-coresky/air/blob/409f4f0a589ba10c3bcb9603da0130e07d57e253/w2/admin.php#L87). Место хранения: _memory.8_
 
-**n** - конфигурация для работы в консоле, реализация в классе Schedule. Место хранения: _memory.9_
+**n** - конфигурация [для работы в консоле](https://github.com/energy-coresky/air/blob/409f4f0a589ba10c3bcb9603da0130e07d57e253/w2/schedule.php#L45), реализация в классе Schedule. Место хранения: _memory.9_
 
 **v** - дополнительные [свойства сессий](https://github.com/energy-coresky/air/blob/409f4f0a589ba10c3bcb9603da0130e07d57e253/w2/user.php#L77) посетителей. Место хранения: _visitors.vmemo_
 
