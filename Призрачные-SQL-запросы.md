@@ -37,7 +37,7 @@ string array_join(array $array, $via1 = ' ', $via2 = "\n")
 
 **v** - дополнительные [свойства сессий](https://github.com/energy-coresky/air/blob/409f4f0a589ba10c3bcb9603da0130e07d57e253/w2/user.php#L77) посетителей. Место хранения: _visitors.vmemo_
 
-**u** - дополнительные свойства авторизированных пользователей. Место хранения: _users.umemo_
+**u** - дополнительные свойства [авторизированных пользователей](https://github.com/energy-coresky/air/blob/409f4f0a589ba10c3bcb9603da0130e07d57e253/w2/user.php#L141). Место хранения: _users.umemo_
 
 **i,j,k** - используется в утилите Language, см. _class Language_
 
