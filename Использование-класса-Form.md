@@ -15,3 +15,5 @@ $form = [
 # визуализация
 echo (new Form($form))->def();
 ```
+![Form](/energy-coresky/air/blob/master/etc/img/form.png?raw=true)
+
