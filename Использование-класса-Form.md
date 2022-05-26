@@ -178,3 +178,16 @@ $form = [
 Визуализация:
 
 ![Form](/energy-coresky/air/blob/master/etc/img/form3.png?raw=true)
+
+Javascript метод sky.f.slide(..) можно использовать для показа/скрытия части формы:
+```php
+$opt = ['совпадает с юридическим', 'не совпадает'];
+$form = [
+    '<fieldset><legend>Юридический адрес</legend>',
+        Form::X($this->subform('urid_')),
+    '</fieldset>',
+    'addr' => ['Фактический адрес', 'radio', $opt, 0, 'onclick="return sky.f.slide(this,\'#sxd\')"'],
+    '<fieldset id="sxd" style="display:none"><legend>Фактический адрес</legend>',
+        Form::X($this->subform('phiz_')),
+    '</fieldset>',
+];
