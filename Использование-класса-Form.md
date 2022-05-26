@@ -179,7 +179,7 @@ $form = [
 
 ![Form](/energy-coresky/air/blob/master/etc/img/form3.png?raw=true)
 
-Javascript метод sky.f.slide(..) можно использовать для показа/скрытия части формы:
+Javascript метод `sky.f.slide(..)` можно использовать для показа/скрытия части формы:
 ```php
 $opt = ['совпадает с юридическим', 'не совпадает'];
 $form = [
@@ -191,3 +191,40 @@ $form = [
         Form::X($this->subform('phiz_')),
     '</fieldset>',
 ];
+```
+
+Метод `Form::show_table(array $row, array $form)` можно использовать для визуализации объекта в БД, используя верстку элементов формы. Где `$row` - строка из таблицы в БД - прототип элементов формы, `$form` - массив элементов формы. Пример кода из приложения AB.SKY:
+```php
+<?php
+
+class c_company extends Controller
+{
+// ... other class code
+    function j_show() {
+        global $user;
+        if (!$row = $this->t_company->row($id = $_GET['id']))
+            return 404;
+        $parent = $row['parent_id'];
+        $com = $this->t_company->listing($parent ? ['c.id='  => $parent] : ['c.parent_id='  => $id]);
+        $com['head'] = $parent ? L_PARENTCOMPANY : L_CHILDCOMPANIES;
+        $f4 = $this->is_mobile ? '' : ' - F4';
+        return [
+            'coord' => $coord = $this->m_ary->coord((object)$row, 'company'),
+            'show'  => Form::show_table($row + ['_coord' => $coord], $this->t_company->form($row)),
+            'e_sale'    => $this->t_sale->listing(['s.company_id=' => $id]),
+            'e_company' => $com,
+            'e_person'  => $this->t_person->listing(['p.company_id=' => $id]),
+            'e_project' => $this->t_project->listing(['p.company_id=' => $id]),
+            'e_file'    => $this->t_file->listing(['f.obj_id=' => $id, 'f.obj=' => 'com']),
+            'e_activity'=> $this->t_activity->listing(['a.company_id=' => $id]),
+            'upd' => 4 & $user->u_com ? draw::btn(L_UPDATE . $f4, "'company','edit&id=$id'", 1) : '',
+            'right' => draw::btn(t('Add to top'), ['company', $id]),
+        ];
+    }
+}
+```
+
+Визуализация:
+
+![Form](/energy-coresky/air/blob/master/etc/img/abshow.png?raw=true)
+
