@@ -175,3 +175,6 @@ $form = [
     '</fieldset>',
 ];
 ```
+Визуализация:
+
+![Form](/energy-coresky/air/blob/master/etc/img/form3.png?raw=true)
