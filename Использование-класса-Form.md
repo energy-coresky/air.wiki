@@ -198,9 +198,9 @@ $form = [
 class c_company extends Controller
 {
 // ... other class code
-    function j_show() {
+    function j_show($id) {
         global $user;
-        if (!$row = $this->t_company->row($id = $_GET['id']))
+        if (!$row = $this->t_company->row($id))
             return 404;
         $parent = $row['parent_id'];
         $com = $this->t_company->listing($parent ? ['c.id='  => $parent] : ['c.parent_id='  => $id]);
