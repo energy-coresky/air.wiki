@@ -66,8 +66,9 @@ $subform = [
     'lname[]' => ['Last name'],
 ];
 $form = [
-    'One man:<br>', Form::X($subform), # числовой ключ массива
-    'Other man:<br>', Form::X($subform),
+    'Chess game:<br>',
+    'White player:<br>', Form::X($subform), # числовой ключ массива
+    'Black player:<br>', Form::X($subform),
 ];
 ```
 
