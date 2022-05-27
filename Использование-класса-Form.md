@@ -94,9 +94,29 @@ $form = [
 
 Также **_типом элемента_** может быть:
 
-**ni** - (no item)
+**ni** - no item, нет элемента ввода. Используется для вывода произвольного текста вместо элемента ввода, с учетом стандартного форматирования
 
-Детальнее смотрите `Form::draw_form(..)`.
+**li** - list item, нет элемента ввода. Подобно **ni**, но используется тег `<li>`.
+
+**custom** - custom item. Третьим параметром в массиве, должна быть callback функция для отрисовки элемента, в её параметрах объект формы и ID элемента:
+```php
+# использование в форме:
+'company_id' => [L_COMPANY, 'custom', 'draw::lookup']
+# метод draw::lookup
+static function lookup($form, $id) {
+    global $sky;
+    $ok = isset($form->row[$id]) && $form->row[$id];
+    $the_id = $ok ? $form->row[$id] : '';
+    $the_val = $ok ? $form->row[$obj = substr($id, 0, -3)] : '';
+    if ('show' == $sky->_1)
+        return $the_id ? a($the_val, 'javascript:;', "onclick=\"run(['$obj','show&id=$the_id'])\"") : '&nbsp;';
+    return $form->input('hidden', $the_id, 'name="' . $id . '"')
+        . $form->input('text', $the_val, 'class="psearch" placeholder="type for search..."')
+        . a('<img src="img/a_del.gif"/>', 'javascript:;');
+}
+```
+
+Детальнее смотрите `Form::draw_form(..)` и `Form::draw_table(..)`.
 
 ### Конфигурации форм
 
