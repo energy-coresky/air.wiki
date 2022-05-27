@@ -95,6 +95,16 @@ $form = [
 Также **_типом элемента_** может быть:
 
 **ni** - no item, нет элемента ввода. Используется для вывода произвольного текста вместо элемента ввода, с учетом стандартного форматирования
+```php
+echo new Form([[111, 'ni', 222]]);
+
+# output:
+<form method="post" enctype="multipart/form-data" id="f1">
+  <dl><dt>111</dt>
+    <dd>222</dd>
+  </dl><input type="hidden" value="WmXsftK" name="_csrf">
+</form>
+```
 
 **li** - list item, нет элемента ввода. Подобно **ni**, но используется тег `<li>`.
 
@@ -102,6 +112,7 @@ $form = [
 ```php
 # использование в форме:
 'company_id' => [L_COMPANY, 'custom', 'draw::lookup']
+
 # метод draw::lookup
 static function lookup($form, $id) {
     global $sky;
