@@ -13,7 +13,7 @@ $form = [
     '</fieldset>',
 ];
 # визуализация
-echo (new Form($form))->def();
+echo new Form($form);
 ```
 ![Form](/energy-coresky/air/blob/master/etc/img/form.png?raw=true)
 
