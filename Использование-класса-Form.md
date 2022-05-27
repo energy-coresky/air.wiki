@@ -196,7 +196,7 @@ $form = [
 
 ![Form](/energy-coresky/air/blob/master/etc/img/form3.png?raw=true)
 
-Метод `Form::show_table(array $row, array $form)` можно использовать для визуализации объекта из БД, используя верстку элементов формы. Где `$row` - строка из таблицы в БД - прототип элементов формы, `$form` - массив элементов формы. Пример кода из приложения AB.SKY:
+Метод `Form::show_table(array $row, array $form)` можно использовать для визуализации объекта из БД, используя верстку элементов формы. Где `$row` - строка из таблицы в БД - прототип элементов формы, `$form` - массив элементов формы. Пример кода из контроллера приложения AB.SKY:
 ```php
 <?php
 
@@ -225,6 +225,22 @@ class c_company extends Controller
         ];
     }
 }
+```
+
+Часть шаблона Jet:
+```php
+#.show ------------------------------------------------------------------------------
+@prt()
+@blue(L_COMPANY, $upd, $right)
+<div style="border:1px solid #748AAC;">{!$show!}</div>
+@inc(_common.map)
+<p>@inc(_sale.list)
+<p>@inc(.list)
+<p>@inc(_person.list)
+<p>@inc(_project.list)
+<p>@inc(_file.list)
+<p>@inc(_activity.list)
+#.show
 ```
 
 Визуализация:
