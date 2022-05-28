@@ -119,7 +119,7 @@ static function lookup($form, $name) {
     $ok = isset($form->row[$name]) && $form->row[$name];
     $the_id = $ok ? $form->row[$name] : '';
     $the_val = $ok ? $form->row[$obj = substr($name, 0, -3)] : '';
-    if ('show' == $sky->_1)
+    if ('show' == $sky->_1) # for Form::show_table(..)
         return $the_id ? a($the_val, 'javascript:;', "onclick=\"run(['$obj','show&id=$the_id'])\"") : '&nbsp;';
     return $form->input('hidden', $the_id, 'name="' . $name . '"')
         . $form->input('text', $the_val, 'class="psearch" placeholder="type for search..."')
