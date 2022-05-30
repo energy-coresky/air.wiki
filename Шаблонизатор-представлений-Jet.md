@@ -127,14 +127,14 @@ class common_c extends Controller
     ...
 # представление
 ...
-<h1>{{$e_tbl->title}}</h1> ~{- $_ is auto-var in each loop -}
+<h1>{{$e_tbl->title}}</h1> <!-- $_ is auto-var in each loop -->
 @loop($e_tbl)
     Row: {{$e_tbl->ifunc($_)}}
-    {{$row->column}} # $row is default variable name here
+    {{$row->column}} <!-- $row is default variable name here -->
     @empty
         No rows
     @else
-        Total items: {{ $_ }} # This will printed when rows exists only
+        Total items: {{ $_ }} <!-- This will printed when rows exists only -->
 ~loop
 ...
 ```
