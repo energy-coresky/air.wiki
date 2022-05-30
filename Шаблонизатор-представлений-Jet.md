@@ -109,7 +109,10 @@ class common_c extends Controller
             'row_c' => function ($row) { # callback function for rows tuning
                 $row->column = '<h3>' . $row->column_in_the_table . '</h3>';
             },
-            'title' => ... # you can add some variables also (not for loop)
+            'title' => ... , # you can add some variables also (not for loop)
+            'ifunc' => function ($i) { # and functions also (not for loop)
+                return 1 + $i;
+            },
         ];
     }
     ...
@@ -124,8 +127,9 @@ class common_c extends Controller
     ...
 # представление
 ...
-<h1>{{$e_tbl->title}}</h1>
+<h1>{{$e_tbl->title}}</h1> ~{- $_ is auto-var in each loop -}
 @loop($e_tbl)
+    Row: {{$e_tbl->ifunc($_)}}
     {{$row->column}} # $row is default variable name here
     @empty
         No rows
