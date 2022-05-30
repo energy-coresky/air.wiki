@@ -139,6 +139,8 @@ class common_c extends Controller
 $e = new eVar([
     'row_c' => function ($row) {
         $i = $row->__i;
+        if (4 == $i)
+            return true; # this work for SQL also
         $alfas = ['first', 'second', 'third'];
         return $i > 5 ? false : [
             'num' => $i,
@@ -158,7 +160,6 @@ foreach ($e as $row)
 1. second
 2. third
 3. first
-4. first
 5. first
 last index: 5
 
