@@ -260,4 +260,13 @@ class c_article extends Controller
 # это действие в layout, вместо "My default title" вставит код:
 <?php MVC::handle('b_h1', $_vars) ?>
 # в common_c::b_h1(&$vars) можно сделать "echo"
+# ===============================================================
+
+// сложная визуализация по умолчанию в layout шаблоне:
+@block(z*miracle)@inc(complex.page)~block
+
+// заменяется на другую сложную визуализацию под контролем body:
+@use(complex.otherpage as q miracle)
 ```
+
+В последнем примере @block\@use подразумевается отдельный обработчик для части шаблона в действии `common_c::z_miracle(&$vars)` (или в мастер контроллере - `с_some_controller::z_miracle(&$vars)`) для @block, который будет заменен на `..::q_miracle(&$vars)`
