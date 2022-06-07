@@ -269,4 +269,4 @@ class c_article extends Controller
 @use(complex.otherpage as q miracle)
 ```
 
-В последнем примере @block\@use подразумевается отдельный обработчик для части шаблона в действии `common_c::z_miracle(&$vars)` (или в мастер контроллере - `с_some_controller::z_miracle(&$vars)`) для @block, который будет заменен на `..::q_miracle(&$vars)`
+В последнем примере @block-@use подразумевается отдельный обработчик для части шаблона в действии `common_c::z_miracle(&$vars)` (или в мастер контроллере - `с_some_controller::z_miracle(&$vars)`) для @block, который будет заменен на `..::q_miracle(&$vars)`
