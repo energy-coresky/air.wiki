@@ -328,8 +328,9 @@ code6
 #.inner
 code7
 #.somemarker
+```
 
-В примере выше, вызов шаблона @inc(tplfile.somemarker) будет содержать части шаблона: code1,code2,code4,code5,code6,code7. А вызов @inc(tplfile.inner) будет содержать части шаблонов: code2,code3,code4,code6.
+В примере выше, вызов шаблона **@inc(tplfile.somemarker)** будет содержать части шаблона: code1,**code2**,code4,code5,code6,code7. А вызов **@inc(tplfile.inner)** будет содержать части шаблонов: code2,code3,**code4**,code6.
 
 Предпочтительно (если это возможно) использовать оператор препроцессора **#if** вместо **@if** и **#use** вместо **@use**, так как это повысит производительность.
 
