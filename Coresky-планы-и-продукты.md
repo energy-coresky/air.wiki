@@ -29,6 +29,7 @@ $defaults = [
 Код метода `Rare::cache(..)`, используется при работе оператора Jet `@cache(..) .. ~cache`, использует план **'cache'**. В этом методе, ttl может быть параметром метода или использовать TTL указанный в БД: `$sky->s_cache_sec`. Для оператора Jet, также, автоматически добавляется префикс **jet_**, хотя в определении плана указано: время жизни кэша - бесконечность и нет префикса. Пример использования метода `Rare::cache(..)` для кеширования SQL запроса:
 ```php
 $users = false;
+
 $serialized = Rare::cache([
     'cache', # plan name
     'users', # cache name
@@ -36,6 +37,7 @@ $serialized = Rare::cache([
 ], function() use (&$users) {
     return serialize($users = sqlf('@select * from $_users'));
 }, 600); # 600 - 10 minutes TTL
+
 $users or $users = unserialize($serialized);
 ```
 
