@@ -34,11 +34,21 @@ $serialized = Rare::cache([
     'cache', # plan name
     'users', # cache name
     'sql_', # prefix for name (overwrite default plan's prefix)
-], function() use (&$users) {
+], 600, # 600 - 10 minutes TTL
+function() use (&$users) {
     return serialize($users = sqlf('@select * from $_users'));
-}, 600); # 600 - 10 minutes TTL
+});
 
 $users or $users = unserialize($serialized);
+
+# =======================================================================
+# или пример использования по схеме @cache(..) .. ~cache в Jet:
+<?php
+if (Rare::cache('the_ob')): /* TTL will takes from $sky->s_cache_sec */ ?>
+    This contents goes directly to output buffer
+    <?php echo sqlf('+select txt from article where id=11') ?>
+    This line after SQL query..
+<?php Rare::cache(); endif ?>
 ```
 
 Класс Plan, в некотором роде, движок абстрактного кэша, использует драйверы с префиксом dc_, например смотрите _**w2/dc_file.php**_.
