@@ -2,7 +2,7 @@
 ```php
 SKY::$plans = [
     'jet' => ['path' => 'var/gate'],
-    'wares' => ['venus', 'mercury'],
+    'wares' => ['newdesign'],
 ];
 /*
 Значения планов по умолчанию:
