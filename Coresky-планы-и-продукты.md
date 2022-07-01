@@ -70,6 +70,10 @@ Plan::_r("w3/$a0"); # выполнить run(..) плана app текущего
 * ::plan_b - выполнить `glob(..)` - выдать список объектов по маске
 * ::plan_obj - вернуть объект плана (основную конфигурацию)
 
+### Blue-green deploy
+
+С помощью планов, легко организовать _Blue-green_ deploy для _SKY-приложений_. Вместо обычной папки **main**, создайте две копии кода приложения в папках **blue** и **green**. Активную папку, можно определить любым способом, в файле public/index.php, например, по наличию-отсутствию файла **is_blue**.
+
 ### Ware как средство дизайна
 
 С введением продуктов и планов, необходимость в константе DESIGN отпадает. Допустим сайт работает по адресу: https://example.net/. Если активировать продукт _newdesign_ (в инструментах разработчика), он идентично будет работать и по адресу https://example.net/new/. Инструмент разработчика выполнит:
@@ -118,7 +122,7 @@ $users or $users = unserialize($serialized);
 <?php
 if (Rare::cache('the_ob')): /* TTL will takes from $sky->s_cache_sec */ ?>
     This contents goes directly to output buffer
-    <?php echo sqlf('+select txt from article where id=1') ?>
+    <?php echo sqlf('+select txt from article where id=11') ?>
     This line after SQL query..
 <?php Rare::cache(); endif ?>
 ```
