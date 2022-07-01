@@ -26,7 +26,7 @@ $defaults = [
 * ttl - время жизни кэша в секундах, по умолчанию -1 (бесконечность);
 * dsn - для подключения дайверов, использующих dsn;
 
-![Coresky wares](/energy-coresky/air/blob/master/etc/img/wares.png?raw=true)
+![Coresky wares](https://github.com/energy-coresky/air/blob/master/etc/img/wares.png?raw=true)
 
 ### Метод Rare::cache
 
@@ -83,4 +83,46 @@ $plans = [
 
 ### Методы класса Plan
 
-Класс Plan, в некотором роде, - движок абстрактного кэша, использует драйверы с префиксом dc_, например смотрите _**w2/dc_file.php**_.
+Класс Plan, в некотором роде, - движок абстрактного кэша, использует драйверы с префиксом dc_, например смотрите _**w2/dc_file.php**_. Интерфейс, который имплементируют драйверы:
+```php
+interface Cache_driver
+{
+    function info();
+    function setup($obj);
+    function close();
+    function test($name);
+    function get($name, $quiet = false);
+    function run($name, $quiet = false);
+    function put($name, $data);
+    function mtime($name);
+    function drop($name, $quiet = false);
+    function drop_all($mask = '*');
+    function glob($mask = '*');
+}
+```
+
+В классе Plan, определен магический метод __callStatic(..), с помощью которого делается основное управление планами, в соответствии с методами драйверов. До подчеркивания указывается план, а после операция, план app можно не писать:
+```php
+Plan::cache_g('name'); # выполнить get(..) плана cache текущего ware
+Plan::cache_g(['main', 'name']); # то-же, но ware указано явно
+Plan::gate_m($fn_dst); # выполнить mtime(..) плана gate текущего ware
+Plan::_r("w3/$a0"); # выполнить run(..) плана app текущего ware
+```
+
+Основной список операций:
+* ::plan_t - выполнить `test(..)`
+* ::plan_m - выполнить `mtime(..)`
+* ::plan_p - выполнить `put(..)`
+* ::plan_g - выполнить `get(..)`
+* ::plan_gq - выполнить `get(..)`, но сначала проверить, если объекта нет - не генерировать ошибку, а вернуть _false_
+* ::plan_r - выполнить `run(..)`, в драйвере dc_file выполняется require '..'
+* ::plan_rq - выполнить `run(..)`, с проверкой на существование (quiet)
+* ::plan_d - выполнить `drop(..)`
+* ::plan_dq - выполнить `drop(..)` с quiet
+* ::plan_b - выполнить `glob(..)` - выдать список объектов по маске
+* ::plan_obj - вернуть объект плана (основную конфигурацию)
+
+
+
+
+
