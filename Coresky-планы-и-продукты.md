@@ -122,7 +122,7 @@ $users or $users = unserialize($serialized);
 <?php
 if (Rare::cache('the_ob')): /* TTL will takes from $sky->s_cache_sec */ ?>
     This contents goes directly to output buffer
-    <?php echo sqlf('+select txt from article where id=11') ?>
+    <?php echo sqlf('+select txt from article where id=1') ?>
     This line after SQL query..
 <?php Rare::cache(); endif ?>
 ```
