@@ -47,7 +47,7 @@ $cron
 
 С помощью функции `$cron->mail_error()` можно организовать задачу отсылки письма, если на продакшн, появились новые ошибки и они не просмотрены в логе ошибок.
 
-### Запуск задач
+### Запуск CRON-задач
 
 Стандартная строка запуска в crontab:
 
@@ -91,9 +91,60 @@ require '../main/cron.php';
 
 ### Конфигурационные переменные класса Schedule
 
-Класс Schedule имеет собственный реестр переменных, который организован с помощью ghost SQL. Значения сохраняются в _memory.9_ (стандартная таблица _memory_, ряд с ID равный _9_). Для доступа к переменным, нужно использовать префикс **_n\__**, объект - `$cron` или `$sky`:
+Класс Schedule имеет собственный реестр переменных, который организован с помощью ghost SQL. Значения сохраняются в _memory.9_ (стандартная таблица _memory_, ряд с ID равный _9_). Переменные можно посмотреть в консоли `sky m 9` или изменить: `sky eval "SKY::n('clear_nc', null);"`. Для доступа к переменным, нужно использовать префикс **_n\__**, объект - `$cron` или `$sky`:
 
 ```php
 $cron->n_some_var = 'test'; # write var to database
 echo $sky->n_some_var; # read var from database
 ```
+
+### Класс Console и скрипт `sky`
+
+В пакете CORESKY имеется консольный скрипт **sky** и пакетный роутер для Windows **sky.bat**. В классе Console имплементировано для него несколько базовых команд:
+```
+>sky
+Usage: sky command [param ...]
+Commands are:
+  a              Show top-view actions (routes)
+  c              Show controllers
+  cache          Drop all cache
+  d              List dirs (from current dir)
+  eval           Eval PHP code, example: sky eval "SKY::s('statp','1011p');"
+  g              Check globals
+  m              Read tmemo cell from $_memory
+  master         Push new CORESKY version to remote origin master
+  php            Lint PHP files (from current dir)
+  s              Run PHP web-server
+  sql            Execute SQL, example: sky sql "+select 1+1"
+  warm           Warm all cache
+```
+
+SKY-приложения могут расширить список этих команд в классе с фиксированным именем `App`, _**main/w3/app.php**_. Пример класса App:
+```php
+<?php
+
+class App
+{
+    function __construct($args = []) {
+        $args && call_user_func_array([$this, "_$args[0]"], array_slice($args, 1));
+    }
+
+    function __call($name, $args) {
+        echo "Command `app " . substr($name, 1) . "` not found";
+    }
+
+    /** This is just test */
+    function _test($php=11) {
+        var_dump(SKY::$dd);
+    }
+
+    /** This is test 2 */
+    function __test() {
+        var_dump(SKY::$dd);
+    }
+}
+```
+
+Методы для команд начинаются с подчёркивания, а в DOC-comment блоке можно описать назначение команд. Если описание сделано, такие команды будут представлены во время вывода "USAGE". Команды приложений предваряются _app_, например: `sky app test`. Если команда начинается с подчеркивания, автоматическое подключение к базе данных **не будет выполнено**: `sky app _test`.
+
+Если в переменной окружения PATH внести путь к скрипту `sky`, то его можно будет запускать с любого места в файловой системе. При этом, скрипт может находить SKY-приложения, SKY-продукты и просто репозитории git, двигаясь вверх по иерархии папок. Для SKY-приложений список команд наиболее широкий.
