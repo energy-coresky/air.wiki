@@ -134,7 +134,7 @@ class App
     }
 
     /** This is just test */
-    function _test($php=11) {
+    function _test() {
         var_dump(SKY::$dd);
     }
 
