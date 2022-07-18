@@ -171,3 +171,19 @@ if ('PHP' == substr($_SERVER['SERVER_SOFTWARE'], 0, 3)) {
     }
 }
 ```
+
+Этот скрипт заменяет стандартный код mod-rewrite для Apache в **.htaccess**:
+```
+AddDefaultCharset utf-8
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteRule ^\d{4}p\/([a-z\.\d]+\.(css|js))$ pub/$1 [L]
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php         [L,QSA]
+</IfModule>
+```
