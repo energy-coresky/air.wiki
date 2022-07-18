@@ -148,3 +148,24 @@ class App
 Методы для команд начинаются с подчёркивания, а в DOC-comment блоке можно описать назначение команд. Если описание сделано, такие команды будут представлены во время вывода "USAGE". Команды приложений предваряются _app_, например: `sky app test`. Если команда начинается с подчеркивания, автоматическое подключение к базе данных **не будет выполнено**: `sky app _test`.
 
 Если в переменной окружения PATH внести путь к скрипту `sky`, то его можно будет запускать с любого места в файловой системе. При этом, скрипт может находить SKY-приложения, SKY-продукты и просто репозитории git, двигаясь вверх по иерархии папок. Для SKY-приложений список команд наиболее широкий.
+
+SKY-приложения могут работать со встроенным в PHP development-сервером: `sky s 8000`. Для этого, в самом начале файла **_public/index.php_**, необходимо дописать код:
+```php
+if ('PHP' == substr($_SERVER['SERVER_SOFTWARE'], 0, 3)) {
+    $uri = urldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
+    if ('/' !== $uri && file_exists(__DIR__ . $uri))
+        return false;
+
+    if (preg_match("@^/(\d{4}p)/([\w\d_\.]+\.(js|css))$@", $uri, $m)) {
+        if (is_file($fn = "pub/$m[2]")) {
+            if ('js' == $m[3])
+                header('Content-Type: application/javascript');
+            if ('css' == $m[3])
+                header('Content-Type: text/css');
+            readfile($fn);
+            return;
+        }
+        $_SERVER["SCRIPT_NAME"] = '/index.php';
+    }
+}
+```
