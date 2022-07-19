@@ -158,12 +158,10 @@ if ('PHP' == substr($_SERVER['SERVER_SOFTWARE'], 0, 3)) {
     if ('/' !== $uri && file_exists(__DIR__ . $uri))
         return false;
 
-    if (preg_match("@^/(\d{4}p)/([\w\d_\.]+\.(js|css))$@", $uri, $m)) {
-        if (is_file($fn = "pub/$m[2]")) {
-            if ('js' == $m[3])
-                header('Content-Type: application/javascript');
-            if ('css' == $m[3])
-                header('Content-Type: text/css');
+    if (preg_match("@^/\d{4}p/([\w\d_\.]+\.(js|css))$@", $uri, $m)) {
+        if (is_file($fn = "pub/$m[1]")) {
+            $mime = 'js' == $m[2] ? 'application/javascript' : 'text/css';
+            header('Content-Type: ' . $mime);
             readfile($fn);
             return;
         }
@@ -171,7 +169,6 @@ if ('PHP' == substr($_SERVER['SERVER_SOFTWARE'], 0, 3)) {
     }
 }
 ```
-
 Этот скрипт заменяет стандартный код mod-rewrite для Apache в **.htaccess**:
 ```
 AddDefaultCharset utf-8
