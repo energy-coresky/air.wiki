@@ -123,23 +123,15 @@ SKY-приложения могут расширить список этих к�
 ```php
 <?php
 
-class App
+class App extends Console
 {
-    function __construct($args = []) {
-        $args && call_user_func_array([$this, "_$args[0]"], array_slice($args, 1));
-    }
-
-    function __call($name, $args) {
-        echo "Command `app " . substr($name, 1) . "` not found";
-    }
-
     /** This is just test */
-    function _test() {
+    function a_test() {
         var_dump(SKY::$dd);
     }
 
-    /** This is test 2 */
-    function __test() {
+    /** Test without DB */
+    function a__test() {
         var_dump(SKY::$dd);
     }
 }
