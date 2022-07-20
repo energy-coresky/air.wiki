@@ -107,7 +107,7 @@ Usage: sky command [param ...]
 Commands are:
   a              Show top-view actions (routes)
   c              Show controllers
-  cache          Drop all cache
+  drop           Drop all cache
   d              List dirs (from current dir)
   eval           Eval PHP code, example: sky eval "SKY::s('statp','1011p');"
   g              Check globals
@@ -137,7 +137,7 @@ class App extends Console
 }
 ```
 
-Методы для команд начинаются с подчёркивания, а в DOC-comment блоке можно описать назначение команд. Если описание сделано, такие команды будут представлены во время вывода "USAGE". Команды приложений предваряются _app_, например: `sky app test`. Если команда начинается с подчеркивания, автоматическое подключение к базе данных **не будет выполнено**: `sky app _test`.
+Методы для команд начинаются с "**a_**", а в DOC-comment блоке можно описать назначение команд. Если описание сделано, такие команды будут представлены во время вывода "USAGE". Команды приложений предваряются _app_, например: `sky app test`. Если команда начинается с подчеркивания, автоматическое подключение к базе данных **не будет выполнено**: `sky app _test`.
 
 Если в переменной окружения PATH внести путь к скрипту `sky`, то его можно будет запускать с любого места в файловой системе. При этом, скрипт может находить SKY-приложения, SKY-продукты и просто репозитории git, двигаясь вверх по иерархии папок. Для SKY-приложений список команд наиболее широкий.
 
@@ -149,14 +149,7 @@ if ('PHP' == substr($_SERVER['SERVER_SOFTWARE'], 0, 3)) {
     $uri = urldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
     if ('/' !== $uri && file_exists(__DIR__ . $uri))
         return false;
-
-    if (preg_match("@^/\d{4}p/([\w\d_\.]+\.(js|css))$@", $uri, $m)) {
-        if (is_file($fn = "pub/$m[1]")) {
-            header('Content-Type: ' . ('js' == $m[2] ? 'application/javascript' : 'text/css'));
-            return readfile($fn);
-        }
-        $_SERVER["SCRIPT_NAME"] = '/index.php';
-    }
+    $_SERVER["SCRIPT_NAME"] = '/index.php';
 }
 ```
 
@@ -167,9 +160,6 @@ DirectoryIndex index.php
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
-
-    RewriteRule ^\d{4}p\/([a-z\.\d]+\.(css|js))$ pub/$1 [L]
-
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteRule ^ index.php         [L,QSA]
