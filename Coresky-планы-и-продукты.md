@@ -142,13 +142,13 @@ if (Rare::cache('the_ob')): /* TTL will takes from $sky->s_cache_sec */ ?>
 Этот метод, также, можно использовать для обычной схемы кэширования. Пример использования метода `Rare::cache(..)` для кеширования SQL запроса:
 ```php
 $users = false;
-
-$serialized = Rare::cache([
+$cfg = [
     'cache', # plan name
     'users', # cache name
     'sql_', # prefix for name (overwrite default plan's prefix)
-], 600, # 600 - 10 minutes TTL
-function() use (&$users) {
+];
+# 600 - 10 minutes TTL
+$serialized = Rare::cache($cfg, 600, function() use (&$users) {
     return serialize($users = sqlf('@select * from $_users'));
 });
 
