@@ -143,25 +143,4 @@ class App extends Console
 
 ### Работа с PHP web-сервером
 
-SKY-приложения могут работать со встроенным в PHP development-сервером: `sky s 8000` (запускать из папки public). Для этого, в самом начале файла **_public/index.php_**, необходимо дописать код:
-```php
-if ('PHP' == substr($_SERVER['SERVER_SOFTWARE'], 0, 3)) {
-    $uri = urldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
-    if ('/' !== $uri && file_exists(__DIR__ . $uri))
-        return false;
-    $_SERVER['SCRIPT_NAME'] = '/index.php';
-}
-```
-
-Этот скрипт заменяет стандартный код mod-rewrite для Apache в **.htaccess**:
-```
-AddDefaultCharset utf-8
-DirectoryIndex index.php
-
-<IfModule mod_rewrite.c>
-    RewriteEngine On
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule ^ index.php         [L,QSA]
-</IfModule>
-```
+SKY-приложения могут работать со встроенным в PHP development-сервером. Для этого необходимо выполнить из папки public: `sky s`.
