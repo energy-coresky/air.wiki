@@ -51,8 +51,8 @@ $defaults = [
 <?php
 
 $plans = [
-    'view' => ['path' => __DIR__ . '/w3'],
-    'mem' => ['path' => __DIR__ . '/w3'],
+    'view' => ['path' => __DIR__ . '/mvc'],
+    'cfg' => ['path' => __DIR__ . '/mvc'],
     'app' => [
         'type' => 'dev',
         'require' => 'SQLite3 Parsedown',
