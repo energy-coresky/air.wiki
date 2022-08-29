@@ -31,7 +31,7 @@ string array_join(array $array, $via1 = ' ', $via2 = "\n")
 
 **s** - [системная конфигурация](https://github.com/energy-coresky/air/blob/409f4f0a589ba10c3bcb9603da0130e07d57e253/sky.php#L140). Место хранения: _memory.3_
 
-**d** - переменные для DEV-режима работы, хранится в **var/glob/dev_vars.txt**
+**d** - переменные для DEV-режима работы, хранится в **var/mem/dev_vars.txt**
 
 **a** - конфигурация [админ раздела](https://github.com/energy-coresky/air/blob/409f4f0a589ba10c3bcb9603da0130e07d57e253/w2/admin.php#L87). Место хранения: _memory.8_
 
@@ -40,6 +40,8 @@ string array_join(array $array, $via1 = ' ', $via2 = "\n")
 **v** - дополнительные [свойства сессий](https://github.com/energy-coresky/air/blob/409f4f0a589ba10c3bcb9603da0130e07d57e253/w2/user.php#L77) посетителей. Место хранения: _visitors.vmemo_
 
 **u** - дополнительные свойства [авторизированных пользователей](https://github.com/energy-coresky/air/blob/409f4f0a589ba10c3bcb9603da0130e07d57e253/w2/user.php#L141). Место хранения: _users.umemo_
+
+**i** - используется в утилите Install (Compile Project), см. _class Install_. Место хранения: _memory.6_
 
 **i,j,k** - используется в утилите Language, см. _class Language_
 
@@ -75,9 +77,9 @@ SKY::v('useragent', 'CORESKY');
 
 **$tpl** - шаблон SQL или Closure для обновления данных в БД или файле. Если передать пустую строку, такое обновление не будет выполнено. Для функционала Ghost, в котором используется только лишь _память SKY_, необходимо передавать шаблон для **sqlf(..)**, но когда используется второй тип записи, - шаблон для **sql(..)**. Если был передан Closure, то callback функция будет вызвана, когда нужно обновить данные:
 ```php
-$vars = Plan::glob_gq('dev_vars.txt');
+$vars = Plan::mem_gq('dev_vars.txt');
 SKY::ghost('d', $vars, function ($s) { # Init DEV variables from file
-    Plan::glob_p(['main', 'dev_vars.txt'], $s);
+    Plan::mem_p(['main', 'dev_vars.txt'], $s);
 });
 
 ```
