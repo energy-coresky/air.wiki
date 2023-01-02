@@ -15,7 +15,7 @@ $form = [
 # визуализация
 echo new Form($form);
 ```
-![Form](/energy-coresky/air/blob/master/etc/img/form.png?raw=true)
+![Form](https://github.com/energy-coresky/air/blob/master/etc/img/form.png?raw=true)
 
 ```html
 <div id="f1-message"></div>
@@ -86,7 +86,7 @@ $form = [
 ```
 Визуализация:
 
-![Form](/energy-coresky/air/blob/master/etc/img/form2.png?raw=true)
+![Form](https://github.com/energy-coresky/air/blob/master/etc/img/form2.png?raw=true)
 
 ### Элементы форм
 
@@ -239,7 +239,7 @@ $form = [
 ```
 Визуализация:
 
-![Form](/energy-coresky/air/blob/master/etc/img/form3.png?raw=true)
+![Form](https://github.com/energy-coresky/air/blob/master/etc/img/form3.png?raw=true)
 
 При визуализации такой формы с заполненными данными, для элементов формы _type[]_ и _num[]_, в `$row` должны передаваться числовые массивы. Для валидации и сбора значений, переданных в POST запросе, можно воспользоваться методом `$post = Form::repeat_val(['type', 'num'])`. В параметре передается массив имен элементов формы.
 
@@ -294,4 +294,4 @@ class c_company extends Controller
 
 Визуализация:
 
-![Form](/energy-coresky/air/blob/master/etc/img/abshow.png?raw=true)
+![Form](https://github.com/energy-coresky/air/blob/master/etc/img/abshow.png?raw=true)
