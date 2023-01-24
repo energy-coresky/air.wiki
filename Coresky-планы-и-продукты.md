@@ -218,7 +218,9 @@ class common_c extends Controller
 {
     function head_y($action) {
         Plan::vendor();
-        ...
+        . . .
+        # in other controller you must return parent
+        # return parent::head_y($action);
     }
     ...
 }
