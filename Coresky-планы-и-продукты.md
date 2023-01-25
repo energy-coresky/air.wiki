@@ -214,6 +214,8 @@ require 'vendor/autoload.php';
 
 Но лучше сделать вызов `Plan::vendor()` из `::head_y(..)` контроллеров, моделей или общего контроллера:
 ```php
+use Some\Namespace\Name; # vendor's classes
+
 class common_c extends Controller
 {
     function head_y($action) {
