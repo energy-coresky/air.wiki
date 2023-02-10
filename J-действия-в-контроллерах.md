@@ -6,9 +6,9 @@ _AJAX_ запросы очень популярны в веб. Такие зап
 
 В коде _Coresky_, определяется три типа протекания скриптов. Значение типа содержится в свойстве `$sky->fly`:
 
-* `0 === $sky->fly` - обычное протекание скрипта, которое включает _layout_ страницы, а перед закрывающим тегом `</body>`, в крытом теге `<div style="display:none">`, выводится отладочная информация, в режиме _DEBUG_.
+* `0 === $sky->fly` - обычное протекание скрипта, которое включает _layout_ страницы, а перед закрывающим тегом `</body>`, в скрытом теге `<div style="display:none">`, выводится отладочная информация, в режиме _DEBUG_.
 
-* `J_FLY` - специальный тип протекания скрипта для _AJAX_. Имеет много сервисного функционала в ядре _Coresky_. В большинстве случаев, для реализации _AJAX_, достаточно использовать этот способ.
+* `J_FLY` - специальный тип протекания скрипта для _AJAX_. Имеет много сервисного функционала в ядре _Coresky_. В большинстве случаев, для реализации _AJAX_, удобно использовать этот способ.
 
 * `Z_FLY` - остальные способы протекания скриптов. В режиме отладки, нотификация об ошибках не может возникнуть сразу же (popup с инструментами разработчика), но возникает позже при первой возможности. Этот способ протекания скриптов, обычно, программисту, необходимо инициировать вручную, использовав метод `MVC::mime(..)`, хотя, в некоторых случаях `$sky->fly` устанавливается автоматически ядром _Coresky_.
 
@@ -101,5 +101,101 @@ https://example.net/?AJAX=__controller&controller=action
 ADDR: ?AJAX=controller&controller=action --> ?controller=action
 ```
 
-В схеме адреса запроса выше, `__controller` обычно равен `controller`, но `__controller` также может содержать секцию кода приложения. Например, **root admin раздел**.
+В схеме адреса запроса выше, `__controller` обычно равен `controller`, но `__controller` также может содержать секцию кода приложения. Например, **root admin раздел**. J_FLY устанавливается ядром автоматически, если нет семантической части URI, первый ключ query string равен AJAX (именно большими буквами) и передан заголовок `$_SERVER['HTTP_X_REQUESTED_WITH'] == xmlhttprequest`.
+
+Для j_ действий контроллеров, как и для a_ действий, можно настроить SkyGate и передать переменные в j_ действие.
+
+### Основной тип протекания скриптов
+
+В общем контроллере, обычно присутствует код, устанавливающий layout по умолчанию для `0 === $sky->fly`, а для других типов `$sky->fly`, по умолчанию layout не используется:
+```php
+<?php
+
+class common_c extends Controller
+{
+    use HOOK;
+
+    function head_y($action) {
+        global $sky;
+        $sky->fly or MVC::$layout = 'desktop';
+        . . .
+    }
+. . .
+}
+```
+
+### Тип протекания Z_FLY
+
+Примеры использования Z_FLY:
+
+1. Скачивание файла. Несмотря, на то что, в `common_c::head_y($action)`, `$sky->fly` может быть равен нулю, и установится layout, обычно скрипт нужно закончить с помощью `throw new Stop`, и шаблоны не будут использованы:
+
+```php
+function a_download ($fn) {
+    MVC::mime('application/octet-stream'); # set Z_FLY & content-type
+    // also set other header's with header(..) function
+    for (; ob_get_level(); ob_end_clean());
+    readfile($fn);
+    throw new Stop;
+}
+```
+
+2. Генерация SVG изображения на backend, которое, в дальнейшем может быть использовано в HTML теге **<img ../>**:
+
+```php
+<?php
+
+class c_svg extends Controller
+{
+    function head_y($action) { # common_c::head_y($action) will not called
+        # if you need common_c::head_y($action) call,
+        # call it directly: parent::head_y($action)
+
+        # common code for layout here
+        header('Cache-Control: private, max-age=3600');
+        # set other headers. Content-Type will set from @mime Jet operator
+        return [/* set variables for layout */];
+    }
+
+    function tail_y() { # common_c::tail_y() will not called
+        return '_svg.layout'; # set own layout for this controller
+    }
+
+    function a_img1($params) {
+        # action code
+        return [
+            # set variables for image here
+            # use vars with y_ prefix for tuning layout's variables
+        ];
+    }
+
+    function a_img2($params) {
+        # action code
+        return [
+            # set variables for image here
+        ];
+    }
+}
+```
+Шаблон для контроллера в файле **view/_svg.jet**:
+```jet
+#.img1
+  image template
+#.img1
+
+#.img2
+  image template
+#.img2
+
+#.layout
+@mime(image/svg+xml)<svg@block(`` as xlink) xmlns="http://www.w3.org/2000/svg"
+  @if($box) viewBox="{{$box}}"~if
+  width="{{$y_width}}" height="{{$y_height}}" fill="currentColor">
+  @inc(*)
+</svg>
+
+#.layout
+```
+
+3. Использование Z_FLY для API запросов. Если в приложении, кроме запросов API, имеется веб интерфейс, то скорее всего, как в примере выше, нужно блокировать вызовы в `common_c::head_y($action)` и `common_c::tail_y()`, вернуть из `c_api::head_y($action)` _true_ - это очистит предустановленный шаблон для тела страницы Jet. Если же приложение - полностью API микро сервис, то в общем контроллере, можно произвести общие действия для разных контроллеров миро сервиса.
 
