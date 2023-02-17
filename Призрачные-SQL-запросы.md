@@ -32,19 +32,19 @@ array_explode($string, $via1 = ' ', $via2 = "\n") : array
 
 В каждом случае использования функционала Ghost, назначается буква латинского алфавита, по которой будет идентифицироваться конкретный случай использования. Использование функционала Ghost в ядре CORESKY:
 
-**s** - [системная конфигурация](https://github.com/energy-coresky/air/blob/409f4f0a589ba10c3bcb9603da0130e07d57e253/sky.php#L140). Место хранения: _memory.3_
-
 **d** - переменные для DEV-режима работы, хранится в **var/mem/dev_vars.txt**
 
-**a** - конфигурация [админ раздела](https://github.com/energy-coresky/air/blob/409f4f0a589ba10c3bcb9603da0130e07d57e253/w2/admin.php#L87). Место хранения: _memory.8_
+**s** - [системная конфигурация](https://github.com/energy-coresky/air/blob/409f4f0a589ba10c3bcb9603da0130e07d57e253/sky.php#L140). Место хранения: _memory.8_
 
 **n** - конфигурация [для работы в консоле](https://github.com/energy-coresky/air/blob/409f4f0a589ba10c3bcb9603da0130e07d57e253/w2/schedule.php#L45), реализация в классе Schedule. Место хранения: _memory.9_
+
+**a** - конфигурация [админ раздела](https://github.com/energy-coresky/air/blob/409f4f0a589ba10c3bcb9603da0130e07d57e253/w2/admin.php#L87). Место хранения: _memory.10_
 
 **v** - дополнительные [свойства сессий](https://github.com/energy-coresky/air/blob/409f4f0a589ba10c3bcb9603da0130e07d57e253/w2/user.php#L77) посетителей. Место хранения: _visitors.vmemo_
 
 **u** - дополнительные свойства [авторизированных пользователей](https://github.com/energy-coresky/air/blob/409f4f0a589ba10c3bcb9603da0130e07d57e253/w2/user.php#L141). Место хранения: _users.umemo_
 
-**i** - используется в утилите Install (Compile Project), см. _class Install_. Место хранения: _memory.6_
+**i** - используется в утилите Install (Compile Project), см. _class Install_. Место хранения: _memory.11_
 
 **i,j,k** - используется в утилите Language, см. _class Language_
 
