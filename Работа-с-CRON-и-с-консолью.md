@@ -112,11 +112,13 @@ Commands are:
   eval           Eval PHP code, example: sky eval "SKY::s('statp', '1011p');"
   g              Check globals
   m              Read tmemo cell from $_memory
-  master         Push new CORESKY version to remote origin master
+  master         Push repository to remote origin master
   php            Lint PHP files (from current dir)
   s              Run PHP web-server
   sql            Execute SQL, example: sky sql "+select 1+1"
   warm           Warm all cache
+Coresky app: ἄλφα.0.3077.HOLE.SKY.
+Repository: https://github.com/energy-coresky/empty-app.git
 ```
 
 SKY-приложения могут расширить список этих команд в классе с фиксированным именем `App`, _**main/w3/app.php**_. Пример класса App:
