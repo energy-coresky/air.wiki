@@ -113,7 +113,7 @@ ADDR: ?AJAX=controller&controller=action --> ?controller=action
 
 class common_c extends Controller
 {
-    use HOOK;
+    use HOOK_C;
 
     function head_y($action) {
         global $sky;
