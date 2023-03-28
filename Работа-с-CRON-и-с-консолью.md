@@ -110,6 +110,7 @@ Commands are:
   drop           Drop all cache
   d              List dirs (from current dir)
   eval           Eval PHP code, example: sky eval "SKY::s('statp', '1011p');"
+  fr             Test first run
   g              Check globals
   m              Read tmemo cell from $_memory
   master         Push repository to remote origin master
@@ -117,7 +118,7 @@ Commands are:
   s              Run PHP web-server
   sql            Execute SQL, example: sky sql "+select 1+1"
   warm           Warm all cache
-Coresky app: ἄλφα.0.3077.HOLE.SKY.
+Coresky app: βῆτα.0.444.HOLE.SKY.
 Repository: https://github.com/energy-coresky/empty-app.git
 ```
 
@@ -145,4 +146,40 @@ class App extends Console
 
 ### Работа с PHP web-сервером
 
-SKY-приложения могут работать со встроенным в PHP development-сервером. Для этого необходимо выполнить из папки public: `sky s`.
+SKY-приложения могут работать со встроенным в PHP development-сервером. Для этого необходимо выполнить: `sky s`.
+
+### Скрипт `First-Run` page
+
+Для тестирования окружения на новых инсталляциях SKY-приложений, Coresky умеет автоматически генерировать скрипт "First-Run" page, вместо **public/index.php**.
+
+Для генерации этого скрипта с целью тестирования, можно запустить в консоле `sky fr`.
+
+При запуске `sky master` (только для SKY-приложений, но не wares), перед коммитом и пушем в удаленный репозиторий, эта команда вызывает `common_c::make_h(true);` и также `common_c::make_h(false);` в конце обработки. Если этот метод трейта `HOOK_C` не переопределен, то будет происходить стандартная обработка: вызывается метод `Install::make($forward = true, Array $plus = [])`. Когда `$forward = true` - **public/index.php** заменяется скриптом "First-Run" page. А когда `$forward = false` - код **public/index.php** восстанавливается.
+
+Стандартная обработка включает проверку версии _PHP_ и перечень необходимых PHP-extensions. Эти настройки устанавливаются в "Open SkyProject". А список необходимых расширений _PHP_, можно найти автоматически с помощью "Global Reports".
+
+Метод `common_c::make_h($forward);` можно переопределить:
+
+```php
+<?php
+
+class common_c extends Controller
+{
+    use HOOK_C;
+. . .
+
+    static function make_h($forward) {
+        sqlf('vacuum');
+        // + other: prepare for new instance
+        Install::make($forward, ['common_c::trivial']);
+    }
+
+    static function trivial() {
+        return ['This is a trivial test. Hit "Run app anyway" if all other OK', false];
+    }
+}
+```
+
+В примере выше, в параметре `$plus`, в массиве, передаётся дополнительный тест, код которого будет включён в "First-Run" код. Можно указать несколько дополнительных тестов (или код для начальной инициализации приложения).
+
+Если все тесты "First-Run" прошли без ошибок, то **public/index.php** принимает свой обычный код, который содержится в конце файла "First-Run", после `halt_compiler();`.
