@@ -43,7 +43,7 @@ $sky  = new SKY;
 ```
 2018-05-01 00:02:01 [0] 0.001 sec <= 2423 <= delete from visitors where ...
 ```
-Также, чтобы записать произвольную строку в лог, можно использовать `$cron->write(..)`.
+Также, чтобы записать произвольную строку в лог, можно использовать `$cron->write(..)` или `echo`.
 
 С помощью функции `$cron->mail_error()` можно организовать задачу отсылки письма, если на продакшн, появились новые ошибки и они не просмотрены в логе ошибок.
 
@@ -110,7 +110,7 @@ Commands are:
   drop           Drop all cache
   d              List dirs (from current dir)
   eval           Eval PHP code, example: sky eval "SKY::s('statp', '1011p');"
-  fr             Test first run
+  fr             Write "first run" into index.php
   g              Check globals
   m              Read tmemo cell from $_memory
   master         Push repository to remote origin master
@@ -169,6 +169,7 @@ class common_c extends Controller
 . . .
 
     static function make_h($forward) {
+        sqlf('delete from $_visitors');
         sqlf('vacuum');
         // + other: prepare for new instance
         Install::make($forward, ['common_c::trivial']);
@@ -183,3 +184,5 @@ class common_c extends Controller
 В примере выше, в параметре `$plus`, в массиве, передаётся дополнительный тест, код которого будет включён в "First-Run" код. Можно указать несколько дополнительных тестов (или код для начальной инициализации приложения).
 
 Если все тесты "First-Run" прошли без ошибок, то **public/index.php** принимает свой обычный код, который содержится в конце файла "First-Run", после `halt_compiler();`.
+
+При создании **\*.sky** файла с помощью "Open SkyProject", файл **public/index.php** также как и при `sky master`, может замениться "First-Run" скриптом с помощью вызова `common_c::make_h(true);`.
