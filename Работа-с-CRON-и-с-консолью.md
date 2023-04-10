@@ -115,8 +115,10 @@ Commands are:
   m              Read tmemo cell from $_memory
   master         Push repository to remote origin master
   php            Lint PHP files (from current dir)
+  rewrite        Write standard rewrite.php
   s              Run PHP web-server
   sql            Execute SQL, example: sky sql "+select 1+1"
+  v              Show Coresky version
   warm           Warm all cache
 Coresky app: βῆτα.0.444.HOLE.SKY.
 Repository: https://github.com/energy-coresky/empty-app.git
