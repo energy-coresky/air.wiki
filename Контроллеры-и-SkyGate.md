@@ -91,6 +91,8 @@ b | **blk-view**: рекомендуемый префикс для действ�
 
 Чтобы открыть визуальную утилиту для редактирования и тестирования реврайтов, кликните "**Show map**" в утилите SkyGate.
 
+![URI parts](https://github.com/energy-coresky/air/blob/master/etc/img/rw1.png?raw=true)
+
 Настроенные реврайты сохраняются в хеш-массиве, в файле **_main/rewrite.php_**. Этот файл, как и **_main/gate.php_**, **_main/wares.php_** является частью кода приложения. Во время генерации файла **_var/cache/sky\_plan.php_**, объединенный код реврайтов, записывается в `SKY::$plans['main']['rewrite']`.
 
 ### Типы реврайтов
@@ -102,6 +104,8 @@ b | **blk-view**: рекомендуемый префикс для действ�
 if ('_' == $sky->_0[0]) # no rewrites for dev-tools
     return;
 ```
+
+![URI parts](https://github.com/energy-coresky/air/blob/master/etc/img/rw2.png?raw=true)
 
 **Реверсивные** реврайты, делают такой реврайт, что при двукратном его использовании получаем первоначальный URI. Примеры:
 ```
