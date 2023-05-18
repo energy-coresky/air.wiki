@@ -6,7 +6,7 @@
 
 ![Globals report](https://github.com/energy-coresky/air/blob/master/etc/img/globals.png?raw=true)
 
-В отчете использования кода, каждое найденное использование класса, функции или константы сопоставляется с найденными определениями:
+Подобные проверки - "Run all lints", можно сделать принудительными на DEV, например раз в неделю. В отчете использования кода, каждое найденное использование класса, функции или константы сопоставляется с найденными определениями:
 
 ![Globals report](https://github.com/energy-coresky/air/blob/master/etc/img/uses.png?raw=true)
 
