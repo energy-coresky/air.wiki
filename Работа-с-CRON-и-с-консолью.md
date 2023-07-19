@@ -188,7 +188,7 @@ return [
     'mem' => ['path' => __DIR__ . '/mvc'],
     'app' => [
         'type' => 'dev',
-        'cli' => 'c:/web/ab',
+        'cli' => 'c:/web/ab', # you can edit this
         'require' => 'Parsedown SQLite3',
         'databases' => [
             'w' => ['driver' => 'sqlite3', 'dsn' => __DIR__ . '/venus.base'],
