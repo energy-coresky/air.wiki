@@ -106,22 +106,37 @@ echo $sky->n_some_var; # read var from database
 Usage: sky command [param ...]
 Commands are:
   a              Show top-view actions (routes)
+  app _test      Test without DB
+  app test       This is just test
   c              Show controllers
-  drop           Drop all cache
   d              List dirs (from current dir)
-  eval           Eval PHP code, example: sky eval "SKY::s('statp', '1011p');"
+  drop           Drop all cache
+  e              Search for errors using all possible methods
+  eval           Eval PHP code, example: sky eval "echo $sky->s_online;"
   fr             Write "first run" into index.php
   g              Check globals
+  gate           Write default gate.php
   m              Read tmemo cell from $_memory
-  master         Push repository to remote origin master
+  master         Push ware `venus` to remote origin master
   php            Lint PHP files (from current dir)
-  rewrite        Write standard rewrite.php
+  rewrite        Write default rewrite.php
   s              Run PHP web-server
-  sql            Execute SQL, example: sky sql "+select 1+1"
+  sql            Execute SQL, example: sky sql "+select 1+1" [con-name] [ware]
   v              Show Coresky version
+  venus base     Work with database
+  venus caret    Friend classes
+  venus im       Debug Maxwell indexes
+  venus iv       Debug Vesper index
+  venus parse    Parse css
+  venus s        Search (list) Vesper css classes
+  venus t        Show Venus tables
+  venus test     Test Maat parser
+  venus tw       Generate Vesper(Tailwind) classes
+  w              List installed wares
   warm           Warm all cache
-Coresky app: βῆτα.0.444.HOLE.SKY.
-Repository: https://github.com/energy-coresky/empty-app.git
+Coresky app: βῆτα.0.788.AB.SKY. (ab.sky)
+Coresky ware: venus
+Repository: https://github.com/energy-coresky/venus.git
 ```
 
 SKY-приложения могут расширить список этих команд в классе с фиксированным именем `App`, _**main/w3/app.php**_. Пример класса App:
@@ -164,7 +179,23 @@ class Venus extends Console
 }
 ```
 
-Если в переменную окружения _PATH_ внести путь к скрипту `sky`, то его можно будет запускать с любого места в файловой системе. При этом, скрипт может находить SKY-приложения, SKY-продукты и просто репозитории git, двигаясь вверх по иерархии папок. Для SKY-приложений, список команд наиболее широкий.
+Если в переменную окружения _PATH_ внести путь к скрипту `sky`, то его можно будет запускать с любого места в файловой системе. При этом, скрипт может находить SKY-приложения, SKY-продукты и просто репозитории git, двигаясь вверх по иерархии папок. Для SKY-приложений, список команд наиболее широкий. В конфигурационных файлах продуктов, в плане **app**, можно указать ключ `cli`, а в значении ключа - полный путь к некоторому приложению, к которому подключён этот продукт. В этом случае, скрипт `sky`, предоставит возможность запускать команды этого приложения для найденного _ware_:
+```php
+<?php
+
+return [
+    'view' => ['path' => __DIR__ . '/mvc'],
+    'mem' => ['path' => __DIR__ . '/mvc'],
+    'app' => [
+        'type' => 'dev',
+        'cli' => 'c:/web/ab',
+        'require' => 'Parsedown SQLite3',
+        'databases' => [
+            'w' => ['driver' => 'sqlite3', 'dsn' => __DIR__ . '/venus.base'],
+        ],
+    ],
+];
+```
 
 ### Работа с PHP web-сервером
 
