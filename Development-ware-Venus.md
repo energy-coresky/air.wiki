@@ -32,3 +32,25 @@
 
 ![URI parts](https://github.com/energy-coresky/air/blob/master/etc/img/grace.png?raw=true)
 
+Для анимаций, также как и для генерации утилит, используется простой мета-язык. Это метаописание для свитчей (одно для всех пяти вариантов):
+```
+# meta-name:
+chk (el)
+# body:
+bg|circle|off|on|
+0 bg-indigo-600
+1 bg-gray-200 hover:bg-gray-300
+.bg
+0 translate-x-5
+1 translate-x-0
+.circle
+0 opacity-0
+1 opacity-100
+.off
+0 opacity-100
+1 opacity-0
+.on
+var inp = el.querySelector('input'), $$ = parseInt(inp.value);
+inp.value = 1 - $$;
+.
+```
