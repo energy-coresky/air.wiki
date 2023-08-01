@@ -111,11 +111,11 @@ return [
 Теперь консольные команды Venus можно запускать в том числе из директорий самой Venus, это удобно:
 ```
 # Тестирование генерации Vesper:
->sky venus tw "absolute top-0"
+>sky venus tw "absolute dark:top-0"
 .absolute {
   position: absolute;
 }
-.top-0 {
+:is(.dark .dark\:top-0) {
   top: 0px;
 }
 # Выдать главный индекс:
