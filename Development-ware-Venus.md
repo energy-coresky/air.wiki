@@ -56,6 +56,28 @@ inp.value = 1 - $$;
 ```
 Grace работает по гибридной схеме: имеется простой общий движок в файле **grace.js** и javascript код, конкретных анимаций, который генерируется при необходимости, также как и классы CSS.
 
+Grace также содержит функционал для создания custom элементов HTML с префиксом **ve-**. Свитч можно определить так:
+```
+// name: ve-switch
+// body:
+&|
+<button js="chk-bg" onclick="gv.chk(this)" class="m-5 bg-gray-200 relative inline-block
+  shrink-0 h-4 w-9 border-2 border-transparent rounded-full cursor-pointer transition-colors
+  ease-in-out duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+  <span js="chk-circle" class="translate-x-0 absolute left-0 top-0 inline-block h-3 w-3 rounded-full bg-white
+    shadow transform transition ease-in-out duration-200"></span>
+</button>
+.&
+if ('1' == host.querySelector('input').value)
+    gv.chk(host.shadowRoot.querySelector('button'), true);
+.
+```
+Теперь для создания свитча на HTML странице достаточно написать:
+```html
+<ve-switch><input type="hidden" name="test1" value="1"></ve-switch>
+```
+Автоматически сгенерированный CSS (тоже самое делает Tailwind), шаблоны (элементы `<template>`), и javascript код, можно помещать внутри тега `<head>` HTML страниц. Здесь интересной является мысль о возможности статического кеширования (подобно подгружаемым файлам **\*.css** & **\*.js**), файлов содержащих шаблоны HTML.
+
 ### Vesper
 
 Мета описание для всех 42-х утилит "Grid Column Start / End":
