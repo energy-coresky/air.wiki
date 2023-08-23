@@ -30,7 +30,7 @@
 ```
 Для реализации любых анимаций на сайте tailwindui.com требуется довольно простой движок Grace. Не всегда удобно использовать React. Grace использует атрибут HTML "**js**":
 
-![URI parts](https://github.com/energy-coresky/air/blob/master/etc/img/grace.png?raw=true)
+![Switches](https://github.com/energy-coresky/air/blob/master/etc/img/grace.png?raw=true)
 
 Для анимаций, также как и для генерации утилит CSS, используется простой мета-язык. Это метаописание для свитчей (одно для всех пяти вариантов):
 ```
