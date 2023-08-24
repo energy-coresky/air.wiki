@@ -101,7 +101,7 @@ echo $sky->n_some_var; # read var from database
 ### Класс Console и скрипт `sky`
 
 В CORESKY имеется консольный скрипт **sky** и "батник" для Windows **sky.bat**. В классе Console имплементировано для него несколько базовых команд:
-```
+```bash
 >sky
 Usage: sky command [param ...]
 Commands are:

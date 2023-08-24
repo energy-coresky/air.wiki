@@ -86,7 +86,7 @@ $form = [
 ```
 Визуализация:
 
-![Form](https://github.com/energy-coresky/air/blob/master/etc/img/form2.png?raw=true)
+![Simple form](https://github.com/energy-coresky/air/blob/master/etc/img/form2.png?raw=true)
 
 ### Элементы форм
 
@@ -294,4 +294,4 @@ class c_company extends Controller
 
 Визуализация:
 
-![Form](https://github.com/energy-coresky/air/blob/master/etc/img/abshow.png?raw=true)
+![Absolute busy](https://github.com/energy-coresky/air/blob/master/etc/img/abshow.png?raw=true)
