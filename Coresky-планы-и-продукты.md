@@ -184,15 +184,23 @@ Plan::_r("w3/$a0"); # выполнить run(..) плана app текущего
 Для более быстрого отклика, информацию планов можно поместить в оперативную память с помощью Redis:
 ```php
 SKY::$plans = [
-    'cache' => ['path' => '/app1/cache', 'driver' => 'redis', 'dsn' => 'localhost'],
-    'gate' => ['path' => '/app1/gate', 'use' => 'cache'], # use the same single connection
-    'jet' => ['path' => '/app1/jet', 'use' => 'cache'], # use the same single connection
+    'cache' => ['path' => 'app1/cache', 'driver' => 'redis', 'dsn' => 'localhost'],
+    'gate' => ['path' => 'app1/gate', 'use' => 'cache'], # use the same single connection
+    'jet' => ['path' => 'app1/jet', 'use' => 'cache'], # use the same single connection
 ];
 ```
 
 Синтаксис DSN: `hostname:port:password`, но если порт стандартный и нет пароля, достаточно указать только имя хоста или IP. Для управления планами, предпочтительно использовать "обёртки" класса `Plan` в том числе для Redis. Но код приложения волен использовать все возможности классов модуля Redis для PHP, например:
 ```php
-$redis = Plan::open('cache', 'main')['con']->conn; # take Redis object
+# take Redis object via ::open(..) method:
+$redis = Plan::open('cache', 'main')['dc']->conn;
+# or this way, for current ware (shortest code):
+$redis = Plan::cache_obj('dc')->conn;
+# and for selected ware 'main':
+$redis = Plan::cache_obj(['main', 'dc'])->conn;
+# or this way
+$redis = Plan::cache_obj(['main'])->dc->conn;
+# use redis.so module Classes/Methods:
 echo "This database has " . $redis->dbSize() . " keys\n";
 ```
 
