@@ -150,7 +150,7 @@ b | **blk-view**: рекомендуемый префикс для действ�
     function a_action() {
         . . .
         ob_end_clean();
-        readfile("filename.png");
+        readfile("bigfile.zip");
         throw new Stop;
     }
 ```
