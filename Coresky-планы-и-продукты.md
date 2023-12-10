@@ -255,6 +255,9 @@ foreach (SKY::$plans as $key => $val) {
 
 ```php
 Plan::$view = $user->v_style ?: 'main';
+# or.. (if production ware used):
+if ('main' == Plan::$view && $user->v_style)
+    Plan::$view = $user->v_style;
 ```
 
 ### Метод Rare::cache
