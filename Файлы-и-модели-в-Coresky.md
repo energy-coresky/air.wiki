@@ -1,10 +1,52 @@
-### Файлы Coresky
+### Файлы в Coresky
 
 Файлы в папке **w2**:
 <!-- BEGIN -->
 Файл | Строк,<br>размер | Функций,<br>классов | Описание
-:----- | :---- | :---- | -----:
-jet.php | 544,<br>20 kB | 0,1 | ...
+:----- | :---- | :---- | :----
+admin.php | 192<br>6.7 kB | 1, 1 | класс для организации root-админ раздела на продакшн
+console.php | 377<br>13.2 kB | 0, 1 | класс для использования в консольных скриптах. Используется скриптом **sky**. Этот класс умеет расширять список команд **Coresky**, консольными командами приложений и продуктов
+core.php | 596<br>19.5 kB | 32, 6 | код ядра **Coresky**. Запускается всегда, вместе с классами **SKY** и **HEAVEN**
+dc_file.php | 72<br>1.8 kB | 1, 1 | драйвер cache для для файловой системы
+dc_memcached.php | 81<br>2.2 kB | 1, 1 | 2do драйвер cache
+dc_redis.php | 82<br>2.3 kB | 1, 1 | драйвер cache для **Redis**
+dd_mysqli.php | 219<br>7.6 kB | 0, 1 | драйвер для **MySqli**
+dd_oci.php | 122<br>3.1 kB | 0, 1 | драйвер для **Oracle**
+dd_odbc.php | 122<br>3.1 kB | 0, 1 | 2do драйвер для **ODBC**
+dd_pg.php | 132<br>3.5 kB | 0, 1 | драйвер для **Postgres**
+dd_sqlite3.php | 173<br>5.2 kB | 0, 1 | драйвер для **SQLite3**
+debug.php | 270<br>10.4 kB | 0, 1 | вспомогательный код для режима **debug**
+dev.php | 486<br>18.5 kB | 0, 1 | основной код инструмента разработки, <span style="color:red">только DEV</span>
+dev_c.php | 428<br>15.9 kB | 0, 1 | контроллер web-инструмента разработки, <span style="color:red">только DEV</span>
+display.php | 197<br>8.4 kB | 0, 1 | функционал для отображения разных типов данных
+form.php | 549<br>21.2 kB | 0, 2 | функционал для создания **Coresky** форм
+gate.php | 504<br>19.7 kB | 0, 1 | генератор для **SkyGate**
+globals.php | 416<br>16.2 kB | 0, 1 | функционал для поиска определений кода **Coresky** и кода приложений. Используется в "Global Reports"
+install.php | 353<br>13.7 kB | 0, 1 | функционал для задач, связанных с установкой приложений. Используется <span style="color:red">только на DEV</span>, в утилите "Open SkyProject"
+jet.php | 544<br>21 kB | 0, 1 | парсер представлений **Jet**
+language.php | 601<br>23.2 kB | 0, 1 | класс для организации мультиязычных приложений **Coresky**. Используется <span style="color:red">только на DEV</span>
+mvc.php | 595<br>20.4 kB | 1, 8 | основные классы для организации **MVC** паттерна **Coresky**. Используется всегда при обработке web-запросов
+plan.php | 493<br>20.9 kB | 0, 2 | класс для реализации системы планов и продуктов **Coresky**. Запускается всегда, вместе с классами **SKY** и **HEAVEN**
+processor.php | 149<br>5.6 kB | 0, 1 | трейт используется в классе Jet.
+rare.php | 342<br>12.8 kB | 0, 1 | здесь содержится функционал, который используется редко, но нужен всегда
+rewrite.php | 274<br>8.2 kB | 0, 1 | функционал для настройки **Coresky rewrite**, <span style="color:red">только DEV</span>
+root.php | 536<br>26.7 kB | 0, 1 | функционал для диагностики и управления ядром **Coresky**
+schedule.php | 210<br>7.2 kB | 0, 1 | класс для организации консольных **cron** скриптов. Задачи могут выполняться в параллельных отдельных процессах. Реализуется с помощью функции PHP `popen(..)`
+sql.php | 469<br>16.5 kB | 0, 3 | стандартные классы для работы с реляционными базами данных. Используют драйверы с префиксом **dd_**
+svg.php | 21<br>627 Bytes | 0, 1 | класс для работы с SVG
+usage.php | 356<br>15 kB | 0, 1 | класс для анализа использования кода, <span style="color:red">только DEV</span>. Используется в "Global Reports"
+user.php | 223<br>8.5 kB | 0, 1 | базовый класс **USER**, для организации сессий и аккаунтов пользователей. Может быть заменен или расширен кодом приложения
+vendor.php | 156<br>6.1 kB | 0, 1 | класс для работы пакетами _Composer_, <span style="color:red">только DEV</span>
+wares.php | 35<br>874 Bytes | 0, 1 | класс, наследуемый классами-инсталляторами продуктов, <span style="color:red">только DEV</span>
+__dev.jet | 467<br>14.5 kB | template | layout-шаблон, а также прочие шаблоны инструментов разработки, включая страницы "Main" и "Browse All Wares", <span style="color:red">только DEV</span>
+__glob.jet | 406<br>13.9 kB | template | шаблон для страницы "Global Reports", <span style="color:red">только DEV</span>
+__img.jet | 48<br>135.3 kB | template | стандартные SVG изображения
+__inst.jet | 279<br>10.8 kB | template | шаблон для страниц "Open SkyProject", <span style="color:red">только DEV</span>
+__lng.jet | 469<br>22.2 kB | template | шаблон для страниц "Open SkyLang", <span style="color:red">только DEV</span>
+__std.jet | 537<br>19.7 kB | template | стандартные шаблоны ошибок, а также, шаблоны для страниц "Open SkyGate"
+__vend.jet | 222<br>7.3 kB | template | шаблоны для страниц "Browse All Vendors", <span style="color:red">только DEV</span>
+
+Всего в папке **w2**: 41 файлов.
 <!-- END -->
 ### Код приложений
 
