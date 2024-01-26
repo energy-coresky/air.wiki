@@ -3,32 +3,22 @@
 ```php
 <?php
 
-#'cli' == PHP_SAPI or exit;
 define('START_TS', microtime(true));
+#'cli' == PHP_SAPI or exit;
 $argv[0] = __FILE__;
 require __DIR__ . '/../bootstrap.php';
 
 $sky  = new SKY;
-($cron = new Schedule)
-
-->at('0 2,3', function() use ($cron) { # run task at 2:00 and 3:00 every night
-    $cron->sql('delete from visitors where dt_l + interval $. day < now()', $cron->n_clear_nc);
-})
-->at('3', false, function() { # second param is false
-    new This_task_dont_load_database;
-})
-->at('30 5', function() use ($cron) {
-    $cron->mail_error();
-})
-->turn(function() {
-    return false;
-}) 
+$cron = new Schedule;
+$cron
+->at('0 2,3', fn() => $cron->visitors()) # run task at 2:00 and 3:00 every night
+->at('30 5', fn() => $cron->mail_error())
+->at('3', false, fn() => new This_task_dont_load_database) # second param is false
+->turn(fn() => false)
 ->at('+', function() {
-    # this task never run
+    # this task never run due to "turn/false"
 })
-->turn(function() {
-    return true;
-}) 
+->turn(fn() => true)
 ->at('+', function() {
     # this task run every times
 })
@@ -158,17 +148,18 @@ class App extends Console
 
 Методы для команд начинаются с "**a_**", а в DOC-comment блоке можно описать назначение команд. Если описание сделано, такие команды будут представлены во время вывода "USAGE". Командам приложений предшествует "_app_", например: `sky app test`. Если команда начинается с подчеркивания, автоматическое подключение к базе данных **не будет выполнено**: `sky app _test`.
 
-Продукты также могут содержать расширения для скрипта `sky`, аналогичные классам `App` приложений. Для этого нужно создать класс соответствующий имени продукта в папке **w3**. Например ware `Venus`, содержит файл **w3/venus.php**, а при запуске команд вместо префикса _app_, нужно использовать префикс, соответствующий имени продукта - _venus_.
+Продукты также могут содержать расширения для скрипта `sky`, аналогичные классам `App` приложений. Для этого нужно создать аналогичный файл в папке **w3** и использовать namespace соответствующий имени продукта:
 
 ```php
 <?php
 
-class Venus extends Console
+namespace venus;
+use Plan, Maat, Vesper, Maxwell;
+
+class app extends \Console
 {
     function __construct($argv = [], $found = []) {
-        Plan::$ware = 'venus';
-        parent::__construct($argv, $found);
-        Plan::$ware = 'main';
+        Plan::set('venus', fn() => parent::__construct($argv, $found));
     }
 
     /** Parse css */
@@ -178,23 +169,7 @@ class Venus extends Console
 }
 ```
 
-Если в переменную окружения _PATH_ внести путь к скрипту `sky`, то его можно будет запускать с любого места в файловой системе. При этом, скрипт может находить SKY-приложения, SKY-продукты и просто репозитории git, двигаясь вверх по иерархии папок. Для SKY-приложений, список команд наиболее широкий. В конфигурационных файлах продуктов, в плане **app**, можно указать ключ `cli`, а в значении ключа - полный путь к некоторому приложению, к которому подключён этот продукт. В этом случае, скрипт `sky`, предоставит возможность запускать команды этого приложения для найденного _ware_:
-```php
-<?php
-
-return [
-    'view' => ['path' => __DIR__ . '/mvc'],
-    'mem' => ['path' => __DIR__ . '/mvc'],
-    'app' => [
-        'type' => 'dev',
-        'cli' => 'c:/web/ab', # you can edit this
-        'require' => 'Parsedown SQLite3',
-        'databases' => [
-            'w' => ['driver' => 'sqlite3', 'dsn' => __DIR__ . '/venus.base'],
-        ],
-    ],
-];
-```
+Если в переменную окружения _PATH_ внести путь к скрипту `sky`, то его можно будет запускать с любого места в файловой системе. При этом, скрипт может находить SKY-приложения, SKY-продукты и просто репозитории git, двигаясь вверх по иерархии папок. Для SKY-приложений, список команд наиболее широкий. При установке продуктов, система записывает файл **.coresky**, содержащий путь к приложению. Таким образом, консольные команды приложений, можно выполнять в том числе из директорий продуктов.
 
 ### Работа с PHP web-сервером
 
