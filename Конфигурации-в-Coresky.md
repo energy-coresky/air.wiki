@@ -80,12 +80,12 @@ Coresky Yaml парсер, в основном, поддерживает ста�
 
 **Поддерживаются**: комментарии, стандартная иерархия с помощью отступов, дефисов, двоеточий, а также JSON-подобные определения. Неявный многострочный режим с помощью отступов, а также явный, с помощью символов **|** и **>**. Нельзя использовать символ табуляции для отступов. Неявная типизация:
 ```yaml
-bool: true # true|false only! yes/no isn't bool!
-null: ~ # ~|null|empty_string only!
-empty string: "" # ""|'' only!
-int: 1000
-float: 1000.0 # also 1e3
-string: test value # ..or just quote string
+bool: true|false only! yes/no isn't bool!
+null: null|`empty_string` only!
+empty string: ""|'' only!
+int: 100|+100|-100 decimal numbers only, same like PHP decimals
+float: 100.0|1e2 & with sign, same like PHP floats
+string: value # all other is string or just quote string
 ```
 
 **Не поддерживаются**: директивы, начинающиеся с символа `%...`, например теги. Директивы: `---`, `...`. Не поддерживается **явная типизация**, например `!!int` и неявная типизация, которая не включена в список поддерживаемой, например преобразование дат.
