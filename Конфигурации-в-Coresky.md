@@ -135,11 +135,11 @@ $string = "k1 dat \\n 1\nk2 dat2 \\\\";
 Парсером можно воспользоваться в любом месте кода или сделать проверку синтаксиса Yaml:
 ```php
 # parse inline yaml string:
-$php_array = Yaml::text('- test: data');
+$php_array = YML::text('- test: data');
 # parse from file:
-$php_array = Yaml::file('/path/filename.yml');
+$php_array = YML::file('/path/filename.yml');
 # lint the Yaml-string:
-$is_ok = Yaml::lint('+ the scalar');
+$is_ok = YML::lint('+ the scalar');
 ```
 
 Coresky Yaml парсер, в основном, поддерживает стандартный Yaml-формат, хотя некоторые вещи не поддерживаются и есть собственные дополнения. Изменения, с одной стороны способствуют тому, чтобы сделать поведение парсера более простым и предсказуемым. С другой, более эффективно интегрируют парсер в фреймворк и раскрывают всю потенциальную мощь Yaml описаний.
@@ -261,7 +261,7 @@ img: @base64 | # transformation function, same like !!binary in standard Yaml
 ```php
 . . .  # Controller file
     function yml_c() {
-        Yaml::directive('addhash', fn($v) => "#$v");
+        YML::directive('addhash', fn($v) => "#$v");
     }
 . . .
 ```
