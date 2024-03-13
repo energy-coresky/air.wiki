@@ -57,6 +57,22 @@ echo new Form($form);
 echo '$_POST: <pre>' . html(var_export($_POST, true)) . '</pre>';
 ```
 
+Формы, также, можно определить в Yaml формате:
+```yaml
+#.test  определение формы:
+- <fieldset><legend>Simple form</legend>
++fio: [Your name] # input-type=text by default
+sex:  [Your sex, select, [male, female]]
+- [Go, button, onclick="return sky.f.ajax(box)"]
+- </fieldset>
+#.test
+```
+```php
+# визуализация
+echo new Form(yml('+ inc(test) filename.yml'));
+```
+
+
 ### Синтаксис - продолжение
 
 Возможно, вы обратили внимание, что при стиле определения полей форм, представленном выше, нельзя задекларировать два поля формы с одинаковым атрибутом "name", например, `name="fname[]"`, так как ключи массивов всегда уникальны. Проблема решается с помощью метода `Form::X(..)`, который всегда возвращает объект xForm и даже позволяет вставлять несколько элементов формы (подформу):
@@ -97,8 +113,9 @@ $form = [
 **ni** - no item, нет элемента ввода. Используется для вывода произвольного текста вместо элемента ввода, с учетом стандартного форматирования
 ```php
 echo new Form([[111, 'ni', 222]]);
-
 # output:
+```
+```html
 <form method="post" enctype="multipart/form-data" id="f1">
   <dl><dt>111</dt>
     <dd>222</dd>
@@ -277,7 +294,7 @@ class c_company extends Controller
 ```
 
 Часть шаблона Jet:
-```php
+```jet
 #.show ------------------------------------------------------------------------------
 @prt()
 @blue(L_COMPANY, $upd, $right)

@@ -60,8 +60,8 @@ core:
   plans:
     jet: {path: var/gate}
 # Значения планов по умолчанию:
-    app: {path: @php(DIR_M)} # код приложения (для Ware main)
-    view: {path: @php(DIR_M . '/mvc/view')} # представления Jet
+    app: {path: $DIR_M} # код приложения (для Ware main)
+    view: {path: $DIR_M/mvc/view} # представления Jet
     cache: {path: var/cache} # очищаемый кэш
     mem: {path: var/mem} # хранимые генерируемые данные, например отчеты Globals
     jet: {path: var/jet} # компилированные шаблоны
