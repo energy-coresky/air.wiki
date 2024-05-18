@@ -241,22 +241,21 @@ echo 'test';
 class common_c extends Controller
 {
     use HOOK_C;
-. . .
+    . . .
 
     static function make_h($forward) {
         sqlf('delete from $_visitors');
         sqlf('vacuum');
         // + other: prepare for new instance
-        Install::make($forward, ['common_c::trivial']);
-    }
-
-    static function trivial() {
-        return ['This is a trivial test. Hit "Run app anyway" if all other OK', false];
+        return Install::make($forward, [function () {
+            CLI && print("\nTimezone's 'first-run' written\n"); # this sample taken
+            return yml('+ @eval @inc(make) mvc/timezone.yaml'); # from HOLE.SKY. app
+        }]);
     }
 }
 ```
 
-В примере выше, в параметре `$plus`, в массиве, передаётся дополнительный тест, код которого будет включён в "First-Run" код. Можно указать несколько дополнительных тестов (или код для начальной инициализации приложения).
+В примере выше, в параметре `$plus`, передаётся дополнительный код, который будет включён в "First-Run" страницу. В массиве можно указать несколько дополнительных тестов (или код для начальной инициализации приложения). Передаваемая функция обратного вызова, должна возвращать код дополнительного теста или код инициализации приложения.
 
 Если все тесты "First-Run" прошли без ошибок, то **public/index.php** принимает свой обычный код, который содержится в конце файла "First-Run", после `halt_compiler();`.
 
