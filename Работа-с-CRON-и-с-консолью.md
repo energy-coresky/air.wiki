@@ -128,9 +128,10 @@ echo $sky->n_some_var; # read var from database
 Usage: sky command [param ...]
 Commands are:
   a              Show top-view actions (routes)
-  app _test      Test without DB
-  app test       This is just test
+  acl            List `acl` commands
+  app            List `app` commands
   c              Show controllers
+  css            Parse CSS file
   d              List dirs (from current dir)
   drop           Drop all cache
   e              Search for errors using all possible methods
@@ -139,26 +140,22 @@ Commands are:
   g              Check globals
   gate           Write default gate.php
   m              Read tmemo cell from $_memory
-  master         Push ware `venus` to remote origin master
+  master         Push repository to remote origin master
   php            Lint PHP files (from current dir)
   rewrite        Write default rewrite.php
   s              Run PHP web-server
   sql            Execute SQL, example: sky sql "+select 1+1" [con-name] [ware]
+  t              Show tables [ware=main] [con-name]
+  ts             Show table structure [tbl-name] [ware-main] [con-name]
   v              Show Coresky version
-  venus base     Work with database
-  venus caret    Friend classes
-  venus im       Debug Maxwell indexes
-  venus iv       Debug Vesper index
-  venus parse    Parse css
-  venus s        Search (list) Vesper css classes
-  venus t        Show Venus tables
-  venus test     Test Maat parser
-  venus tw       Generate Vesper(Tailwind) classes
+  venus          List `venus` commands
   w              List installed wares
   warm           Warm all cache
-Coresky app: βῆτα.0.788.AB.SKY. (ab.sky)
-Coresky ware: venus
-Repository: https://github.com/energy-coresky/venus.git
+  x              Parse XML file
+  y              Parse YML [ware=main] [fn=config.yaml] [one of 0|1|2] or Inline Yaml > sky y "+ @csv(;) $PATH()"
+  z              Show ZML file info (.zml or .sky file extension)
+Coresky app: ἄλφα.0.5145.HOLE.SKY. (hole.sky)
+Repository: https://github.com/energy-coresky/empty-app.git
 ```
 
 SKY-приложения могут расширить список этих команд в классе с фиксированным именем `App`, _**main/w3/app.php**_. Пример класса App:

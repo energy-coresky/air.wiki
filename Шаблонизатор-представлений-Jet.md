@@ -581,7 +581,6 @@ extract($_vars, EXTR_REFS); # генерация переменных шабло
 
 Для префикса **"q "** (в **#use**), вместо оператора `@block..~block` (а не в начало откомпилированного шаблона), вставится код:
 ```php
-// код
 <?php call_user_func(function() use(&$_vars) {
     $_a = SKY::$vars;
     $_b = (array)MVC::handle('q_miracle', $_vars);
