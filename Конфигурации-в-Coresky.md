@@ -13,7 +13,7 @@
 
 Файлы **config.yaml**, являются ключевыми. Можно определить сколь угодно файлов конфигураций, но ссылка на каждый, должна присутствовать в указанном файле, в этом случае, всегда возможно получить доступ к кэшированным конфигурационным данным с помощью функции `cfg(..)`. Ключ верхнего уровня определяет раздел конфигурации, и раздел **core** обязателен. Вся информация этого раздела (и приложений и подключенных продуктов), кэшируется в файле **var/cache/sky_plan.php**, который подгружается всегда. Большинство данных, указанных в нём необходимо для работы ядра Coresky:
 ```yaml
-core:
+core: # mandatory section
   timezone: $APP_TZ(UTC)
   define:
     DEV: $APP_DEV(false)
@@ -26,9 +26,9 @@ core:
     display_errors: 0
     DEV+display_errors: 1
   profiles:
-    - Anonymous # pid=0 !!!
-    - Root
-    - Mia
+    - Anonymous # pid=0 when don't authorized !!!
+    - Root      # pid=1 for ultimate full access
+    - Mia       # pid=2 for minimal access
   databases: {driver: sqlite3, dsn: hole.base}
 
 auth: # mandatory in web for users
@@ -39,10 +39,10 @@ test: ../.env
 Для продуктов, подраздел **plans** также обязателен:
 ```yaml
 # this is an example of config.yaml from mercury ware
-core:
-  plans:
+core: # mandatory section
+  plans: # sub-section is mandatory for wares
     app:
-      type: dev
+      type: dev # ware type definition is mandatory here
       require: SQLite3
     view: {path: $SELF/mvc}
     cfg: {path: $SELF/mvc}
