@@ -15,7 +15,7 @@ echo new PHP($minified, 4);
 ```php
 $php = new PHP(file_get_contents('some.php'));
 if ($php->syntax_fail)
-    return 'syntax error'; # tokenizer throw an error !
+    return 'tokenizer throw an error !';
 $out = '';
 for ($y = $php->tok(); $y; $y = $next) {
     $next = $php->tok($y->i + 1);
@@ -32,15 +32,27 @@ for ($y = $php->tok(); $y; $y = $next) {
 Ориентирован для быстрой работы в **один проход**. Этот код выполнен в виде генератора, частично повторяет функционал модуля PHP Reflection, но **без загрузки кода** в исполняемое пространство PHP. Парсер организован так, что может быть расширен до получения полного Reflection функционала. Для токенов, возвращаемых функцией `token_get_all(..)`, вычисляется дополнительное свойство **x**, которое содержит информацию о ранге. Для токенов `T_STRING` (и некоторых других), вычисляется факт **декларирования** или **использования кода** функции, класса, метода, трейта, константы и т.д. Пример использования - задекларированные классы в файле **w2/mvc.php**:
 ```php
 $php = new PHP(file_get_contents(DIR_S . '/w2/mvc.php'));
-echo "Declared classes: ";
+echo "declared classes: ";
 foreach ($php->rank() as $y)
-    'CLASS' != $y[0]->x or print $y[0]->str . ' ';
-# Output:
-# Declared classes: MVC_BASE Guard Model_m Model_t Controller MVC
+    'CLASS' !== $y->x or print $y->str . ' ';
+# output:
+# declared classes: MVC_BASE Guard Model_m Model_t Controller MVC
 ```
 
 В файлах использующих пространства имён, имеется возможность получить абсолютные имена классов, констант или функций. При использовании глобальных функций (и констант) определенных в расширениях PHP в таком коде, когда определить принадлежность к пространству имён невозможно в рамках одного файла, выдаются оба варианта имени.
 
+Если нужно получить параметры функций, классов, можно воспользоваться методом `PHP::get_params(..)`. С помощью этого метода, можно получить индекс закрывающей скобки в общем массиве токенов. Собрать строку, можно с помощью метода `PHP::str(..)`
+```php
+$php = new PHP(file_get_contents(DIR_S . '/w2/php.php'));
+foreach ($php->rank() as $y) {
+    if ($y->open) # next token is open parenthesis
+        echo $y->str,
+        $php->str($y->open, /*get close parenthesis index*/$php->get_close($y)),
+        PHP_EOL;
+}
+# output: file($name, $pad = 4)
+. . .
+```
 
 ## Класс XML
 
