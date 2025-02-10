@@ -96,7 +96,7 @@ return [
 `href="javascript:;" onclick="location.href='user?id<?php echo $id ?>'"`. Код без оператора:
 `href="javascript:;" onclick="location.href='user?id{!$id!}'"`, т.е. выигрыш 23 символа.
 
-**@csrf()** - выводит значение CSRF токена в форму: <input type="hidden" value="{{scrf_token_value}}" name="_csrf" /> В формах, построенных с помощью класса `Form`, этот оператор добавлять не нужно (CSRF токен добавится автоматически).
+**@csrf()** - выводит значение CSRF токена в форму: `<input type="hidden" value="{{scrf_token_value}}" name="_csrf" />`. В формах, построенных с помощью класса `Form`, этот оператор добавлять не нужно, CSRF токен добавится автоматически.
 
 ## Оператор по умолчанию
 

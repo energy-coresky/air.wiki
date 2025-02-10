@@ -162,9 +162,9 @@ foreach ($php->rank() as $y) {
 
 С помощью класса _Coresky_ XML, возможно манипулирование XML/HTML данными, наподобие как в браузерах, с помощью Javascript **DOMParser.parseFromString(..)**. Во время парсинга, **может теряться информация о пробельных символах и кавычках**, только в части перечислений атрибутов тегов, что для сути XML не имеет значения. Но **tokenizer** класса XML не теряет никакую информацию и используется, в том числе, для подсветки синтаксиса PHP/XML/HTML данных в классе **Show**. XML строка преобразовывается в связанную иерархическую структуру объектов типа stdClass, где каждый объект - один узел (**node**). Текстовые узлы, состоящие только из пробельных символов сохраняются. Такая архитектура позволяет делать любые манипуляции с XML,  в том числе переформатирование, как это умеет делать **tidy**:
 ```php
-$xml = new XML('<div id=test>hello</div>');
-$xml->pad = '  '; # base indent for beautifier
-$id = $xml->byId('test'); # like .getElementById(..)
+$xml = new XML('<div id=test>hello</div>', 2);
+# 2 - # base indent for beautifier
+$id = $xml->byAttr('test', 'id'); # like .getElementById(..)
 $id->inner('<b>word!</b>'); # like .innerHTML
 echo $xml;
 # output:
