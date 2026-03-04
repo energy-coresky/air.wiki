@@ -629,3 +629,132 @@ SKY::ghost('d', $vars, fn($s) => Plan::mem_p(['main', 'dev_vars.txt'], $s));
 
 Даже когда происходят фатальные ошибки приложений, выполнение скрипта продолжается в `SKY::shutdown()`, поэтому запись в БД, для функционала Ghost, будет произведена. Если в коде приложений, необходимо использование функции PHP `register_shutdown_function(..)`, необходима уверенность, что выполнение Shutdown-кода приложения, будет происходить перед `SKY::shutdown()`. Поэтому вместо использования функции PHP, это необходимо кодировать следующим образом: `$sky->shutdown[] = [$this, 'shutdown'];`. Необходимо помнить, что фатальная ошибка, произошедшая во время выполнения функции `shutdown()`, полностью остановит выполнение скрипта и обновление данных для Ghost SQL может не произойти. Нужно либо не использовать `shutdown()` в коде приложений, либо тщательно проверять код пользовательской _shutdown_ функции.
 
+## Class `Shmem`
+
+**Dependencies:** `shmop` PHP extension.
+
+### Description
+
+The `Shmem` class provides a high-performance, object-oriented wrapper for shared memory operations (`shmop`). It facilitates Inter-Process Communication (IPC) by allowing data exchange between independent PHP processes (e.g., a long-running training script and a monitoring dashboard) without disk I/O or network overhead (unlike Redis or files).
+
+#### Key Features
+*   **Registry Architecture:** Uses a fixed registry block (Key 'a') to map logical names to physical memory blocks.
+*   **Dynamic Resizing:** Automatically allocates larger memory blocks if the data payload grows, with a granularity of 1024 bytes.
+*   **Optimistic Locking:** Handles concurrent access races without system semaphores, ensuring non-blocking operation.
+*   **Ownership Model:** Explicit control over memory lifecycle, preventing "guest" processes (monitors) from deleting data owned by "host" processes (trainers).
+
+### Constants
+
+*   `REGISTRY_CHAR = 'a'` — The fixed character key for the registry block.
+*   `REGISTRY_SIZE = 4096` — Size of the registry block (bytes).
+*   `DEFAULT_SIZE = 65536` — Default size for new data blocks (64KB).
+
+### Methods
+
+### `static open(string $namespace, bool $is_owner = true, int $timeout = 0): self`
+
+Opens a shared memory segment for a specific namespace. If the segment does not exist, it is created.
+
+*   **Parameters:**
+    *   `$namespace` (string): A logical identifier for the memory segment (e.g., `'training_progress'`).
+    *   `$is_owner` (bool): **Crucial parameter.**
+        *   `true` (default): The current process is the Owner. It takes responsibility for cleaning up memory (deleting blocks) when calling `close()` or on shutdown. Typically used by the **Worker/Trainer** process.
+        *   `false`: The current process is a Guest. It can read and write, but will not delete the memory block upon exit. Typically used by **Monitor/Progress** processes.
+    *   `$timeout` (int): Microseconds to wait during conflict retries (Default: 0).
+
+*   **Returns:** `Shmem` instance.
+*   **Throws:** `Error` if memory cannot be allocated or the registry is full.
+
+---
+
+### `read(): array`
+
+Reads the data from the shared memory block.
+
+*   **Logic:** Automatically synchronizes with the registry to ensure it reads from the correct block (in case another process resized it).
+*   **Returns:** `array` (The decoded JSON data) or an empty array `[]` if the memory is empty or invalid.
+
+---
+
+### `write(array | mixed $data): bool`
+
+Serializes data to JSON and writes it to the shared memory.
+
+*   **Logic:**
+    1.  Checks if the data fits the current block.
+    2.  If it fits, writes the data.
+    3.  If it does **not** fit:
+        *   Acquires the registry.
+        *   Finds a new, larger block.
+        *   Writes data to the new block.
+        *   Updates the registry pointer.
+        *   Deletes the old block.
+    *   **Concurrency:** If a race condition is detected (another process moved the block meanwhile), it retries up to 10 times.
+*   **Parameters:**
+    *   `$data`: Data to be stored (will be JSON encoded).
+*   **Returns:** `true` on success, `false` on failure.
+
+---
+
+### `close(): void`
+
+Releases the shared memory resources.
+
+*   **Logic:**
+    *   If `$is_owner` is `true`: Deletes the data block, removes the namespace from the registry, and deletes the registry itself if it was the last namespace.
+    *   If `$is_owner` is `false`: Merely closes the handle to the memory block, leaving the data intact for other processes.
+
+---
+
+### Usage Example
+
+#### Scenario: Neural Network Training
+
+**Process 1: The Trainer (Owner)**
+Runs in the background via AJAX.
+```php
+// $is_owner = true (default) ensures memory is cleaned up when training finishes.
+$shm = Shmem::open('training_job_1', true);
+
+for ($epoch = 1; $epoch <= 100; $epoch++) {
+    $loss = calculate_loss(); 
+    
+    // Write progress. Memory expands automatically if needed.
+    $shm->write([
+        'epoch' => $epoch, 
+        'loss' => $loss,
+        'status' => 'running'
+    ]);
+    
+    sleep(1);
+}
+
+// Optional: explicit cleanup, though __destruct handles it.
+$shm->close(); 
+```
+
+**Process 2: The Monitor (Guest)**
+Runs via AJAX every second to update a progress bar.
+```php
+// $is_owner = false prevents the monitor from deleting the data 
+// while the trainer is still working.
+$shm = Shmem::open('training_job_1', false);
+
+$data = $shm->read();
+
+echo json_encode($data);
+```
+
+### Notes on Concurrency
+
+The class uses an **Optimistic Locking** strategy. It does not use semaphores (`sysvsem`), avoiding potential deadlocks if a process crashes while holding a lock.
+
+*   **Conflict Resolution:** If two processes try to expand memory simultaneously, one wins, and the other detects the change via `resync()` and retries. The data of the "winner" persists.
+*   **Performance:** Optimized for high speed. `shmop_size` is called on-the-fly to ensure accuracy without caching stale state.
+
+### Error Handling
+
+The class throws `Error` exceptions for critical failures:
+*   Failed to create or open memory blocks.
+*   Registry overflow (too many namespaces).
+*   Concurrency conflicts exceeding the retry limit (10 attempts).
