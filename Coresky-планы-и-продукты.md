@@ -336,3 +336,278 @@ class common_c extends Controller
 ```
 
 Этот метод регистрирует автозагрузчик _composer_ с помощью кода `require 'vendor/autoload.php'`, затем отменяет регистрацию, но запоминает хендлер автозагрузчика. Всей автозагрузкой будет управлять автозагрузчик _Coresky_: если ищется класс в глобальной области видимости или пространство имен в имени класса соответствует используемому в _Coresky_ - приоритетно, поиск будет осуществлять автозагрузчик _Coresky_, иначе,  приоритет в поиске класса будет отдан автозагрузчику _composer_.
+
+***
+
+## SKY Applications, Wares Folder, and Versioning
+
+SKY applications can freely use code from the **_vendor_** folder. The **_wares_** folder can store product code that can be downloaded from a global repository, similar to _composer_ packages. Currently, the main _Composer_ repository is used for storing products under the **coresky** account. Products are code for reuse, intended for specific or any SKY applications. **prod** type products can represent fully functional **embedded sub-applications** with controllers, configurable addressing, models, and view templates, which is not provided by the _composer_ control system. **dev** type products are always intended for any SKY application; they are essentially just plugins for DEV-tools. Products are not classified by manufacturer (like code from the **_vendor_** folder) and have names according to the regular expression: `\w+`, for example "**mercury**". The product name is determined by the folder it's located in, for example: **wares/mercury**.
+
+In _Coresky_, full action addressing includes the ware name: `ware.controller.action`. The main application always has the ware name - **main**. Production products are similar to Zend/Laminas framework modules, but _Coresky_ attempts to apply a full set of measures for successful reuse of functional code. This includes product installation using dev-tool, which may include initial initialization or integration of products into the main application. Special techniques for product interaction, etc.
+
+All SKY applications have names with the suffix "**SKY.**" and a version, for example "**ἄλφα.0.7798.AB.SKY.**". If a product is intended for a specific SKY application, it contains a _target_ pointer in its **app** plan, for example: `'target' => 'AB.SKY.'`. The _Coresky_ code version is written in `SKY::CORE` and each SKY application version depends on a specific _Coresky_ version. Some individual _Coresky_ classes may also have their own version, for example: `Jet::version`.
+
+Precise version control for products is absent, unlike _composer_ packages. Therefore, once downloaded and configured, a product for a SKY application must be saved together with the application code, as well as the _Coresky_ code. This won't cause inconvenience, as the size of additional code is minimal. In the global product repository on the site https://coresky.net/, only the latest version of each product is stored. Special methods for updating products in SKY applications are possible, with conditional version control based on the product upload time to the repository. Various notifications about critical errors in old products and SKY applications are also possible.
+
+_Coresky_ code (and applications) has its own versioning system based on a simple real number, but the standard versioning system can be used in parallel. If there are four digits after the decimal point, an alpha version (current development) is implied; if three - a beta version. Release candidates and stable versions have 1 or 2 numbers after the decimal point. It's suggested to mark stable versions like "vanity" car license plates using repeating numbers, for example 3.3 or 5.88, and release candidates with zero at the end, for example 1.0 or 2.10. If the code has obvious deficiencies, the version should be less than one, and the first release candidate is always 1.0.
+
+## Application Code Structure
+
+Execution of web scripts begins in the **index.php** file, which "lies" in the "**public**" folder, but this folder can have any name. It's set in the **WWW** constant in the **var/cache/sky_plan.php** file. This folder can be named differently in DEV and PROD; the **moon.php** installer takes this circumstance into account. In **bootstrap.php**, the **DIR** constant is defined - the main application directory pointing one level above **WWW**. All SKY application scripts execute from this directory, and hereinafter all other paths will be specified relative to this directory. Standard **public/index.php** file code:
+
+```php
+<?php
+
+define('START_TS', microtime(true));
+require __DIR__ . '/../bootstrap.php';
+new HEAVEN; # write here `new SKY` for console scripts
+```
+
+Sample **bootstrap.php** code:
+```php
+<?php
+
+define('DIR', __DIR__);
+chdir(DIR);
+define('EXTRA', 0); # 0 - off, 1 - on
+define('DIR_S', 'vendor/energy/air');
+define('DIR_M', 'main');
+# for blue/green deploy:
+# define('DIR_M', is_file('.blue') ? 'blue' : 'green');
+
+require DIR_S . '/sky.php';
+```
+
+Standard **public/.htaccess** code for Apache:
+
+```
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php         [L,QSA]
+```
+
+Application code is usually placed in the **main** folder, but this folder can also have any name. You can easily organize _blue-green_ deployment for _SKY applications_ by creating two copies of application code. The name of this folder is always contained in **DIR_M**. The application **app** plan always points to this folder, and the _ware_ is always called **main**, despite the fact that the folder name may differ from **main**.
+
+The _Coresky_ code location is written in **DIR_S** and it can be located anywhere, for example in **vendor/energy/air**. The **DIR_S** folder can also point to the same place as **DIR_M**. This means that application code can be located in one folder together with _Coresky_ code.
+
+Products are located in the **wares** folder - a fixed name. However, two folders are provided for products; the second can be located anywhere. Its location is written in the developer tools. When installing the _composer_ package **"coresky/hole"**, its initial value is **vendor/coresky**.
+
+The location of other folders is determined by plans and they can be located anywhere. If a plan is not defined, then the location is determined by the default plan. The documentation uses standard folder names, but it must be remembered that _many folder names may differ_.
+
+## Coresky Plans
+
+Using _Coresky_ plans, you can change the location of application entities, add visualization styles, connect products to applications, or configure cache. Computer file systems or NoSQL databases can be used as "engines" for plans. In the application configuration file **main/config.yaml**, in addition to defining connections to relational databases, you can also define plans in `core/plans`, for example:
+
+```yaml
+core:
+  plans:
+    jet: {path: var/some/place}
+
+# Default standard plan values for the main application (ware=main):
+    app: {path: $DIR_M} # application code
+    view: {path: $DIR_M/mvc/view} # Jet views
+    cache: {path: var/cache} # clearable cache
+    mem: {path: var/mem} # stored generated data, e.g., Globals reports
+    jet: {path: var/jet} # compiled templates
+    gate: {path: var/gate} # compiled controllers
+```
+
+For **'app'** plans, _path_ is always set automatically based on the DIR_M constant value for applications, or a pointer to the folder for wares from where installation was performed. Products in their **config.yaml** file can have their own definitions of the listed plans or inherit application plans. Both SKY applications and connected products **can have their own plan names** for their code to work. Mainly, these are various types of cache. For plans whose driver is not specified, _dc_file_ is used by default. The **path** field is mandatory for any plan. Configurations may contain the following fields:
+
+* **path** - path to files or records in NoSQL DB
+* **pref** - name prefix, empty string by default
+* **ttl** - cache lifetime in seconds, -1 by default (infinity)
+* **driver** - driver, _dc_file_ by default
+* **dsn** - for connecting drivers using dsn
+* **use** - use the connection of another plan that uses a non-standard driver. By default - empty string, main _dc_file_ object
+
+Additional configuration fields for **'app'** plans:
+* **type** - view/dev/prod - mandatory field for products. Not used in ware=main main application description
+* **require** - required classes. Ware won't be installed if specified classes are not found
+* **target** - target application. If absent, the ware is intended for all SKY applications
+* **databases** - field for describing own connections to relational databases in connected products
+* **flags** - boolean product properties: array of identifiers written separated by spaces
+
+Fields for **'app'** plans in selected product configurations (**main/wares.php** file):
+* **tune** - prefix for configurable addressing of "prod" type products. May be absent (use without prefix). If the product supports (not necessarily required) configurable addressing, then **flags** must contain the "_tune_" identifier
+
+In systematized wares/plans, an associative array is saved in the **var/cache/sky_plan.php** file, where the top-level keys are product names. The main application (ware=main) contains identifiers that are not plans, which contain information for the _Coresky_ core to work:
+
+* **rewrite** - combined rewrite code
+* **class** - exported classes, where the key is the class name, value is the ware name where it's defined. Can be cross-used by products. Usually 0|1 class from the **w3** folder per product is specified here for its initialization
+* **ctrl** - complete list of controller proto-names (key) indicating the ware (value) where they're defined. If prod-ware is used with a prefix for configurable addressing, the key of this array contains "prefix/controller_proto_name", for example, `'my-board/topic' => 'forum'`, second example: `'u/*' => 'upload'`
+
+![Coresky wares](https://github.com/energy-coresky/air/blob/master/etc/img/wares.png?raw=true)
+
+## Combined Code Usage
+
+Within one prod-ware, controller names are unique, but different wares can contain matching controller names. Each script flow can only use one master controller, and the application's common controller **main/mvc/common_c.php** is always used. Therefore, matching controller names are not a problem. In such a situation, you must configure an addressing prefix for the product and use rewrite, example:
+
+```php
+if ($cnt && 'my-board' == $surl[0]) {
+    common_c::$tune = array_shift($surl);
+    $cnt--;
+}
+# sample: http://example.com/my-board/topic?id=1
+# where "my-board"-prefix, "topic"-controller-proto-name, "id"-action-proto-name
+```
+
+In the common controller, you can define constants for use in product code. Example for a product named "**forum**":
+```php
+<?php
+
+class common_c extends Controller
+{
+    const FORUM_USERS_LOGO = 15;
+    . . .
+```
+
+The value of such constants can be received in the product code:
+```php
+<?php
+
+class c_topic extends Controller
+{
+    function a_list() {
+        echo MVC::$cc::FORUM_USERS_LOGO;
+    }
+}
+```
+
+Also, static properties of the common controller `MVC::$cc` can be used, but this is less preferable than constants, because they can be overwritten. If several products use similar constants, you can follow a naming scheme, for example: `FORUM_USERS_LOGO`, `FORUM_USERS_CAP`, `UPLOAD_SRC`, `UPLOAD_MAX_BYTES`, etc. This naming rule is not mandatory, but convenient.
+
+The main application code can use controller actions from products via `MVC::handle(..)` and import their views/blocks via `@view(..)`, `@each(..)` directives in Jet templates. Product code, in turn, can import views/blocks from the main application code or other products. After installing a product, if it contains classes in the **w3** folder, you need to set a similar class in the application plan **app**, as an export (meaning the export section in **config.yaml** will indicate the product name):
+
+```yaml
+core:
+  plans:
+    app:
+      class: # export, product code in w3 folder, e.g. User class
+        User: some_ware # 'some_ware' is the name of the connected product
+        Shop: shop # second sample
+```
+
+Products (as well as the main application) can have their own autoloader. Such autoloading from the **mvc** and **w3** folders occurs in a special order: first in the product code where the search was launched, then in the main application code, then in other products; exporting classes of these products. The same class can be defined in the application and in the connected product. In this case, application code classes take precedence. Similarly, a class can have one definition within a product and a different definition exported by the product, in which case the product's own classes take precedence.
+
+For product installation and code connection management, a visual utility is used, which is part of the development tools. There you can see systematized plans and select products for connection to the application.
+
+## Plans and NoSQL Databases
+
+For faster response, plan information can be placed in RAM using Redis. The **cache** plan parameters are needed to create the **sky_plan.php** file, therefore plan values should be specified in **bootstrap.php**, not in **config.yaml**:
+
+```php
+# use Redis
+SKY::$plans['cache'] = ['path' => 'L/cache', 'driver' => 'redis', 'dsn' => 'localhost'];
+SKY::$plans['gate'] = ['path' => 'L/gate', 'use' => 'cache']; # use the same single connection
+SKY::$plans['jet'] = ['path' => 'L/jet', 'use' => 'cache']; # use the same single connection
+```
+
+DSN syntax: `hostname:port:password`, but if the port is standard and there's no password, it's sufficient to specify only the hostname or IP. For plan management, it's preferable to use `Plan` class "wrappers" including for Redis. However, application code is free to use all capabilities of PHP Redis module classes, for example:
+
+```php
+# take Redis object via ::open(..) method:
+$redis = Plan::open('cache', 'main')['dc']->conn;
+# or this way, for current ware (shortest code):
+$redis = Plan::cache_obj('dc')->conn;
+# and for selected ware 'main':
+$redis = Plan::cache_obj(['main', 'dc'])->conn;
+# or this way
+$redis = Plan::cache_obj(['main'])->dc->conn;
+# use redis.so module Classes/Methods:
+echo "This database has " . $redis->dbSize() . " keys\n";
+```
+
+`app` plans can use _only the_ **dc_file** _driver_; Redis cannot be used for them. The order of plan usage in the core is: cache, gate, jet. Using `use` is only possible for plans that reference an "activated" plan by the time the plan using `use` is "activated".
+
+Note: it's planned to add the ability to place `memory` and `visitors` table data from relational DBs into NO-SQL databases.
+
+## Product Code
+
+Products of type `dev` always contain one controller with the product name prototype and suffix **"_c"**. For example, the Mercury product contains one controller **mvc/mercury_c.php**. Such products don't use SKY-Gate. `prod` products can contain many controllers with the **"c_"** prefix, use SKY-Gate, and can adjust their endpoints using _Coresky_ _rewrites_.
+
+All products can use class autoloading similar to the main application. Code can be located in **mvc** and **w3** folders. If a class is not found in product code, the search will continue in main application code and exported classes. For example, Earth-ware uses the `Parsedown` class.
+
+## Ware as a Design Tool
+
+Using view type wares, you can add alternative styles for SKY applications. At the same time, Jet files can be located anywhere in the file system. You can get a list of styles like this:
+
+```php
+$styles = [];
+foreach (SKY::$plans as $key => $val) {
+    if ('main' == $key || 'view' == $val['app']['type'])
+        $styles[] = $key;
+}
+```
+
+The style chosen by the user can be saved, for example, in `$user->v_style`, and the selected style can be activated in the system like this:
+
+```php
+Plan::$view = $user->v_style ?: 'main';
+# or.. (if production ware used):
+if ('main' == Plan::$view && $user->v_style)
+    Plan::$view = $user->v_style;
+```
+
+## Rare::cache Method
+
+The `Rare::cache(..)` method is used when working with the Jet `@cache(..) .. ~cache` operator, uses the **'cache'** plan. In this method, ttl can be a method parameter or use the TTL specified in the DB: `$sky->s_cache_sec`. For the Jet operator, the **jet_** prefix is also automatically added, although in the default plan definition it's specified: cache lifetime - infinity and no prefix. Example of using the @cache(..) .. ~cache scheme in Jet:
+
+```php
+<?php
+
+if (Rare::cache('the_ob')): /* TTL will take from $sky->s_cache_sec */ ?>
+
+    This content goes directly to output buffer
+
+    <?php echo sqlf('+select txt from article where id=9') ?>
+
+    This line after SQL query..
+
+<?php Rare::cache(); endif ?>
+```
+
+This method can also be used for the usual caching scheme. Example of using the `Rare::cache(..)` method for caching SQL queries:
+
+```php
+$users = false;
+$cfg = [
+    'cache', # plan name
+    'users', # cache name
+    'sql_', # prefix for name (overwrite default plan's prefix)
+];
+# 600 - 10 minutes TTL
+$serialized = Rare::cache($cfg, 600, function() use (&$users) {
+    return serialize($users = sqlf('@select * from $_users'));
+});
+
+$users or $users = unserialize($serialized);
+```
+
+## Autoloading from Vendor Folder
+
+The _composer_ autoloader can be added to the **bootstrap.php** file:
+```php
+require 'vendor/autoload.php';
+```
+
+But it's better to make a `Plan::vendor()` call from controllers' `::head_y(..)`, models, or the common controller. This will make the code more performant:
+
+```php
+<?php
+
+use Some\Vendors\Classes;
+
+class common_c extends Controller
+{
+    function head_y($action) {
+        Plan::vendor();
+        // ...
+        # in other controller you must return parent
+        # return parent::head_y($action);
+    }
+    ...
+}
+```
+
+This method registers the _composer_ autoloader using the code `require 'vendor/autoload.php'`, then unregisters it but remembers the autoloader handler. All autoloading will be managed by the _Coresky_ autoloader: if a class is being searched in the global scope or the namespace in the class name corresponds to that used in _Coresky_ - priority search will be performed by the _Coresky_ autoloader, otherwise priority in class search will be given to the _composer_ autoloader.
